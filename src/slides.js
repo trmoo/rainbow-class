@@ -15,7 +15,7 @@ export const META = {
   title: t('일곱 빛깔 무지개 학급', 'The Seven-Color Rainbow Class'),
   subtitle: t('가치를 먼저 세우는 한국 고등학교 담임 이야기',
     'A value-centered framework for homeroom management in a Korean high school'),
-  presenter: t('이은무', 'Eunmoo Lee'),
+  presenter: t('이은무', 'Enmoo Lee'),
   role: t('와우고등학교 정보 교사 · 담임', 'Informatics Teacher & Homeroom Teacher, Wawoo High School, Korea'),
   // 2026-11-11 초청 안내문 기준. 정식 대회 이름은 아직 없다(주제만 「Education of Life」) — 정해지면 바꾼다.
   // 靜宜大學 의 한국 한자음은 「정의」인데 正義 로 읽히기 쉬워 한국어에도 프로비던스대학교로 적었다.
@@ -66,7 +66,7 @@ export const SLIDES = [
     kicker: t('학급 경영 사례 발표', 'Practice Report · Homeroom Class Management'),
     notes: t(
       '안녕하세요, 초대해 주셔서 감사합니다. 저는 한국의 고등학교에서 정보 — 프로그래밍과 인공지능 — 를 가르치고, 담임을 맡고 있는 이은무입니다. 오늘은 제가 학급을 운영할 때 쓰는 단순한 생각 하나, 「일곱 빛깔 무지개」를 나누려 합니다. 색깔 하나하나가 우리 반이 한 해 동안 지키려는 가치 하나를 뜻합니다.',
-      'Hello everyone, and thank you for having me. My name is Eunmoo Lee. I teach informatics — programming and AI — at a high school in Korea, and I am also a homeroom teacher. Today I would like to share one simple idea I use to run my homeroom class: the seven colors of a rainbow. Each color stands for one value that my students and I try to live by, all year long.'),
+      'Hello everyone, and thank you for having me. My name is Enmoo Lee. I teach informatics — programming and AI — at a high school in Korea, and I am also a homeroom teacher. Today I would like to share one simple idea I use to run my homeroom class: the seven colors of a rainbow. Each color stands for one value that my students and I try to live by, all year long.'),
   },
 
   /* 2 ─────────────────────────────── 제가 맡아 온 반 */
@@ -342,7 +342,7 @@ export const SLIDES = [
       { mark: '★★★', icon: '📱', head: t('휴대폰', 'Phones'),
         body: t('등교하면 전원을 끄고 휴대폰 가방의 내 자리에 넣습니다.', 'On arrival, phones are switched off and go into your own slot in the class phone bag.') },
       { mark: '★★★', icon: '💻', head: t('태블릿 · 노트북', 'Tablets & laptops'),
-        body: t('학교에서는 「전원 OFF」가 기본, 허락받고 공부에만. 2026년에는 쉬는 시간 사용도 없앴습니다.', 'Off by default; with permission, for study only. In 2026, breaks became device-free, too.') },
+        body: t('학교에서는 「전원 OFF」가 기본, 허락받고 공부에만.', 'Off by default; with permission, for study only.') },
       { mark: '★★★', icon: '🗳️', head: t('학급 자치', 'Class self-government'),
         body: t('회장 · 부회장에 나서려면 공약문과 포스터를 준비합니다.', 'Want to be class president? Prepare a pledge and a poster.') },
       { mark: '★', icon: '💬', head: t('단톡방 규칙', 'Class group-chat rules'),
