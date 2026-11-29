@@ -12,9 +12,10 @@ export const t = (ko, en) => ({ ko, en });
 
 /** 발표 정보 — 학회 이름·날짜가 비어 있으면 표지에 빨간 점선 칸이 뜬다 */
 export const META = {
-  title: t('일곱 빛깔 무지개 학급', 'The Seven-Color Rainbow Class'),
-  subtitle: t('가치를 먼저 세우는 한국 고등학교 담임 이야기',
-    'A value-centered framework for homeroom management in a Korean high school'),
+  // 영어 제목은 2026-11-30 학회(필립 씨)에 보낸 제목과 글자까지 같게 둔다 — 영국식 철자 Colour.
+  title: t('일곱 빛깔 무지개 학급', 'The Seven-Colour Rainbow Class'),
+  subtitle: t('한국 고등학교에서 생명의 가치를 가르치다',
+    'Teaching the Value of Life in a Korean High School'),
   presenter: t('이은무', 'Enmoo Lee'),
   role: t('와우고등학교 정보 교사 · 담임', 'Informatics Teacher & Homeroom Teacher, Wawoo High School, Korea'),
   // 2026-11-11 초청 안내문 기준. 정식 대회 이름은 아직 없다(주제만 「Education of Life」) — 정해지면 바꾼다.
@@ -77,8 +78,8 @@ export const SLIDES = [
     items: [
       { year: '2021', cls: t('3학년 5반', 'Grade 12 · Class 5'), name: t('Live in the Present Moment', '“Live in the Present Moment”'), form: t('번호 매긴 목록', 'A numbered list') },
       { year: '2023', cls: t('3학년 4반', 'Grade 12 · Class 4'), name: t('서로 돕고 4랑하는 반', '“Help and 4-rang (love) each other”'), form: t('번호 매긴 목록', 'A numbered list') },
-      { year: '2024', cls: t('1학년 7반', 'Grade 10 · Class 7'), name: t('일곱 빛깔 무지개', 'The Seven-Color Rainbow'), form: t('일곱 빛깔 표 · 처음', 'Seven-color table · first year'), rainbow: true },
-      { year: '2026', cls: t('2학년 2반', 'Grade 11 · Class 2'), name: t('일곱 빛깔 무지개', 'The Seven-Color Rainbow'), form: t('일곱 빛깔 표 · 이어서', 'Seven-color table · continued'), rainbow: true },
+      { year: '2024', cls: t('1학년 7반', 'Grade 10 · Class 7'), name: t('일곱 빛깔 무지개', 'The Seven-Colour Rainbow'), form: t('일곱 빛깔 표 · 처음', 'Seven-colour table · first year'), rainbow: true },
+      { year: '2026', cls: t('2학년 2반', 'Grade 11 · Class 2'), name: t('일곱 빛깔 무지개', 'The Seven-Colour Rainbow'), form: t('일곱 빛깔 표 · 이어서', 'Seven-colour table · continued'), rainbow: true },
     ],
     foot: t('한국 고등학교 1학년 = 10학년 = 대만의 {{高一}}', 'Korean high school year 1 = Grade 10 = {{高一}} in Taiwan'),
     notes: t(
