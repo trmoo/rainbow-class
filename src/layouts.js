@@ -8,6 +8,37 @@ import { h, s, L, rich } from './dom.js';
 import { META, COLORS, MARKS, SLIDES } from './slides.js';
 import handoutUrl from './assets/handout-2024-p1.jpg';
 
+/* 사진 칸 — src/assets/photos/<열쇠>.jpg (png·webp 도 된다) 를 넣으면 그 그림이 뜨고,
+   아직 없으면 빨간 점선 칸이 뜬다. 파일만 넣으면 되고 코드는 고치지 않는다.
+   빌드하면 그림도 dist/index.html 안으로 들어간다(발표장 인터넷이 끊겨도 보인다). */
+const PHOTO_FILES = import.meta.glob('./assets/photos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const photoUrl = (key) => {
+  const hit = Object.entries(PHOTO_FILES).find(([p]) => p.split('/').pop().replace(/\.[^.]+$/, '') === key);
+  return hit ? hit[1] : null;
+};
+
+/** 사진 칸 하나 — ph = { key, label, caption? } */
+function photoSlot(ph, ctx, cls = '') {
+  const { lang } = ctx;
+  const url = photoUrl(ph.key);
+  const zoom = url && !ctx.still;
+  return h('figure', { class: `photo ${cls}${url ? '' : ' empty'}` },
+    url
+      ? h('img', {
+        src: url, alt: L(ph.label, lang), class: zoom ? 'zoomable' : null,
+        onclick: zoom ? (e) => {
+          const box = e.currentTarget.closest('.slide');
+          const z = h('div', { class: 'zoom photo-zoom', onclick: () => z.remove() }, h('img', { src: url, alt: '' }));
+          box.append(z);
+        } : null,
+      })
+      : h('div', { class: 'ph-empty' },
+        h('div', { class: 'ph-ico' }, '📷'),
+        h('div', { class: 'ph-label' }, lang === 'en' ? '[Photo] ' : '【사진】 ', L(ph.label, lang)),
+        h('div', { class: 'ph-path' }, `src/assets/photos/${ph.key}.jpg`)),
+    ph.caption ? h('figcaption', null, rich(L(ph.caption, lang))) : null);
+}
+
 const colorOf = (key) => COLORS.find((c) => c.key === key);
 const colorIndex = (key) => COLORS.findIndex((c) => c.key === key);
 
@@ -203,6 +234,32 @@ const LAYOUTS = {
     ];
   },
 
+  /* 역지사지를 가르친 방법 — 학급 설문 → 훈화 자료 → 여러 전통의 황금률 */
+  golden(sl, ctx) {
+    const { lang } = ctx;
+    const flow = [];
+    sl.flow.forEach((f, i) => {
+      if (i) flow.push(h('span', { class: 'gd-arrow', 'aria-hidden': 'true' }, '→'));
+      flow.push(h('span', { class: 'gd-step' }, h('b', null, String(i + 1)), L(f, lang)));
+    });
+    return [
+      head(sl, ctx),
+      h('div', { class: 'gd' },
+        photoSlot(sl.photo, ctx, 'gd-photo'),
+        h('div', { class: 'gd-main' },
+          h('div', { class: 'gd-flow' }, flow),
+          h('div', { class: 'gd-head' }, L(sl.rulesHead, lang)),
+          h('ul', { class: 'gd-rules' }, sl.rules.map((r, i) => h('li', {
+            class: `gd-rule pop${r.key ? ' key' : ''}`, style: { animationDelay: `${200 + i * 80}ms` },
+          },
+          h('div', { class: 'gd-trad' }, L(r.trad, lang)),
+          r.zh ? h('div', { class: 'gd-zh zh', lang: 'zh-Hant' }, r.zh) : null,
+          h('p', { class: 'gd-text' }, L(r.text, lang)),
+          h('div', { class: 'gd-src' }, L(r.src, lang))))),
+          h('blockquote', { class: 'gd-quote' }, rich(L(sl.quote, lang))))),
+    ];
+  },
+
   /* 일곱 빛깔 한눈에 */
   overview(sl, ctx) {
     const { lang } = ctx;
@@ -285,6 +342,26 @@ const LAYOUTS = {
           h('p', null, L(c.body, lang))),
         h('span', { class: `p-tag sw-${c.color}` }, L(colorOf(c.color).name, lang))))),
       h('p', { class: 'note-line center' }, rich(L(sl.foot, lang))),
+    ];
+  },
+
+  /* 학생들이 고른 한 단어 — 문집 「우리 반을 한 단어로 표현하자면?」 */
+  voices(sl, ctx) {
+    const { lang } = ctx;
+    return [
+      head(sl, ctx, h('p', { class: 'lead' }, rich(L(sl.lead, lang)))),
+      h('div', { class: 'vc' },
+        h('div', { class: 'vc-main' },
+          h('ul', { class: 'vc-cards' }, sl.featured.map((v, i) => h('li', {
+            class: `vc-card pop c-${v.color}`, style: { animationDelay: `${i * 90}ms` },
+          },
+          h('div', { class: 'vc-word' }, L(v.word, lang)),
+          h('p', { class: 'vc-why' }, L(v.why, lang))))),
+          h('div', { class: 'vc-wall' },
+            h('span', { class: 'vc-more' }, L(sl.moreHead, lang)),
+            sl.words.map((w) => h('span', { class: `vc-chip${w.fun ? ' fun' : ''}` }, L(w.word, lang))))),
+        h('div', { class: 'vc-side' }, sl.photos.map((ph) => photoSlot(ph, ctx, 'vc-photo')))),
+      h('p', { class: 'vc-punch' }, rich(L(sl.punch, lang))),
     ];
   },
 

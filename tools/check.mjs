@@ -4,7 +4,7 @@
  *   ① 모든 한·영 쌍에 두 언어가 다 있는가 — 한쪽만 고치면 여기서 잡힌다
  *   ② 장마다 발표자 노트(한·영)가 있는가, 장 모양이 실제로 있는가
  *   ③ 글자 꾸밈(**, ==, {{ }})이 짝이 맞는가
- *   ④ 색깔 이름·♥★ 표시가 올바른가
+ *   ④ 색깔 이름·♥★ 표시가 올바른가, 사진 칸의 파일이 들어왔는가(없으면 경고)
  *   ⑤ 개인정보 — 전화번호, 다른 선생님 성함이 들어가지 않았는가
  *   ⑥ 소스마다 저작권 머리 주석이 있는가, 발표 내용 파일이 DOM 을 쓰지 않는가
  *   남은 【확인】 칸(학회 이름 등)은 실패가 아니라 「경고」로 알려 준다.
@@ -57,6 +57,9 @@ const layoutSrc = fs.readFileSync(path.join(ROOT, 'src/layouts.js'), 'utf8');
 const layouts = new Set([...layoutSrc.matchAll(/^ {2}(\w+)\(sl, ctx\) \{/gm)].map((m) => m[1]));
 const ids = new Set();
 const colorKeys = new Set(COLORS.map((c) => c.key));
+const PHOTO_DIR = path.join(ROOT, 'src/assets/photos');
+const photoFiles = fs.existsSync(PHOTO_DIR) ? fs.readdirSync(PHOTO_DIR).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)) : [];
+const photoKeys = new Set();
 SLIDES.forEach((sl, i) => {
   const n = `${i + 1}장(${sl.id || sl.layout})`;
   if (!layouts.has(sl.layout)) err(`${n}: 없는 장 모양 '${sl.layout}'`);
@@ -73,9 +76,21 @@ SLIDES.forEach((sl, i) => {
     }
     if (!(sl.items?.length >= 3 && sl.items.length <= 5)) err(`${n}: 실천 과제는 3~5개여야 화면에 들어갑니다 (지금 ${sl.items?.length})`);
   }
+  // 사진 칸 — 파일이 아직 없으면 경고(화면에는 빨간 점선 칸), 너무 크면 줄이라고 알린다
+  for (const ph of [sl.photo, ...(sl.photos || [])].filter(Boolean)) {
+    if (!/^[a-z0-9-]+$/.test(ph.key || '')) { err(`${n}: 사진 열쇠 '${ph.key}' 는 영문 소문자·숫자·붙임표만 씁니다`); continue; }
+    if (photoKeys.has(ph.key)) err(`${n}: 사진 열쇠 '${ph.key}' 가 겹칩니다`);
+    photoKeys.add(ph.key);
+    const file = photoFiles.find((f) => f.replace(/\.[^.]+$/, '') === ph.key);
+    if (!file) { warn(`【확인】 사진 칸 — ${n} 「${ph.label?.ko}」: src/assets/photos/${ph.key}.jpg 를 넣어 주세요`); continue; }
+    const kb = fs.statSync(path.join(PHOTO_DIR, file)).size / 1024;
+    if (kb > 1500) warn(`사진 ${file} 이 ${Math.round(kb)}KB 입니다 — 긴 변 1600픽셀쯤으로 줄이면 발표 파일이 가벼워집니다`);
+  }
   for (const c of sl.cards || []) if (c.color && !colorKeys.has(c.color)) err(`${n}: 카드 색 '${c.color}' 가 없습니다`);
   for (const c of sl.quiz?.cards || []) if (!colorKeys.has(c.a)) err(`${n}: 퀴즈 답 '${c.a}' 가 없는 색입니다`);
 });
+// 사진 폴더에 넣었지만 어느 칸도 부르지 않는 파일
+for (const f of photoFiles) if (!photoKeys.has(f.replace(/\.[^.]+$/, ''))) warn(`사진 ${f} 를 부르는 칸이 없습니다 — 파일 이름(열쇠)을 확인하세요`);
 // 일곱 색깔 장이 무지개 차례대로 모두 있는가
 const colorOrder = SLIDES.filter((s) => s.layout === 'color').map((s) => s.color).join(',');
 if (colorOrder !== COLORS.map((c) => c.key).join(',')) err(`색깔 장 차례가 무지개 차례와 다릅니다: ${colorOrder}`);

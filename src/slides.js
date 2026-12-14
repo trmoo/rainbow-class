@@ -187,7 +187,47 @@ export const SLIDES = [
       'Behind the colors there are three principles, and they have not changed by a single word since 2021. They are ordered like a circle that keeps widening: from me, to the person next to me, to the world. The first is about me: live the life given to you faithfully. The second is about others: put yourself in their shoes, and care for and love your friends. In Korean we say yeok-ji-sa-ji — you can read it in Chinese characters, 易地思之: think from the other person’s place. The third is about the world: broaden the way you see it. At the end of that road stands Hongik Ingan, 弘益人間 — to live for the benefit of all people. It is the founding ideal of Korea, and our education law names it as the aim of education. The rainbow is how I turn these three sentences into everyday life.'),
   },
 
-  /* 7 ─────────────────────────────── 일곱 빛깔 한눈에 */
+  /* 7 ─────────────────────────────── 역지사지를 가르친 방법 — 황금률 */
+  // 근거: 2024-10 조·종례 훈화 자료 「#같이 버려야 할 모난 모습」(작성 근거: 학급 설문 「내 마음의 받아쓰기」 24.10.11.)
+  //  ⚠ 그 자료는 이슬람교 문장의 출처를 「코란」 이라 적었으나 실제로는 하디스(나와위 40선 13번)다 — 여기서는 하디스로 적는다.
+  {
+    id: 'golden', layout: 'golden', section: SEC.idea,
+    title: t('{{易地思之}}, 이렇게 가르쳤습니다', 'How I taught {{易地思之}}'),
+    photo: { key: 'golden-rule', label: t('2024년 10월 조·종례 훈화 자료', 'My homeroom talk handout, October 2024') },
+    flow: [
+      t('학급 설문 「내 마음의 받아쓰기」', 'Survey: “Writing down my heart”'),
+      t('함께 버릴 「모난 모습」 셋', 'Three “rough edges” to drop'),
+      t('황금률로 풀기', 'The Golden Rule'),
+    ],
+    rulesHead: t('황금률 — 여러 종교와 사상이 같은 말을 합니다', 'The Golden Rule — many traditions say the same thing'),
+    rules: [
+      { trad: t('유교', 'Confucianism'), zh: '己所不欲，勿施於人', key: true,
+        text: t('내가 원하지 않는 바를 남에게 행하지 마라.', 'What you do not wish for yourself, do not do to others.'),
+        src: t('논어', 'The Analects') },
+      { trad: t('그리스도교', 'Christianity'),
+        text: t('남이 너희에게 해 주기를 바라는 그대로 너희도 남에게 해 주어라.', 'Do to others what you would have them do to you.'),
+        src: t('마태복음 7:12', 'Matthew 7:12') },
+      { trad: t('불교', 'Buddhism'),
+        text: t('너에게 해가 되는 것이라면 남에게도 하지 마라.', 'Do not hurt others in ways you would find hurtful.'),
+        src: t('우다나품', 'Udānavarga') },
+      { trad: t('유대교', 'Judaism'),
+        text: t('네가 싫어하는 것은 다른 사람에게도 하지 마라.', 'What is hateful to you, do not do to others.'),
+        src: t('탈무드', 'The Talmud') },
+      { trad: t('이슬람교', 'Islam'),
+        text: t('나를 위하는 만큼 남을 위하지 않는 자는 참된 신앙인이 아니다.', 'None of you truly believes until you wish for others what you wish for yourself.'),
+        src: t('하디스', 'Hadith') },
+      { trad: t('힌두교', 'Hinduism'),
+        text: t('내게 고통스러운 것을 남에게 강요하지 마라.', 'Do not do to others what would cause you pain.'),
+        src: t('마하바라타', 'The Mahābhārata') },
+    ],
+    quote: t('완벽한 사람은 없지요. **나의 모자람을 누군가는 존중하고 배려해 주고 있는 것**이랍니다.',
+      'No one is perfect. **Someone is already respecting — and making room for — my shortcomings.**'),
+    notes: t(
+      '역지사지를 저는 이렇게 가르쳤습니다. 저는 학기 중에 학급 설문을 여러 번 받습니다. 2024년 10월에는 「내 마음의 받아쓰기」라는 설문 결과를 근거로 조·종례 훈화 자료를 만들었습니다. 제목은 「같이 버려야 할 모난 모습」입니다. 때를 가리지 않는 말, 험한 말, 상대를 함부로 평가하는 말. 키다리 책상 — 서서 공부하는 책상 — 을 혼자 오래 쓰는 것. 그리고 너무 큰 목소리. 그 아래에 황금률을 붙였습니다. 여러 종교와 사상이 거의 같은 말을 합니다. 여러분께 가장 익숙한 문장은 아마 이것일 겁니다. 己所不欲，勿施於人 — 내가 원하지 않는 것을 남에게 하지 말라. 처지를 바꾸어 생각하는 일은 한국만의 덕목이 아니라 인류가 오래 지켜 온 약속이고, 그래서 우리 반의 약속도 될 수 있다는 것을 보여 주고 싶었습니다. 자료 맨 아래에는 이렇게 적었습니다. 「완벽한 사람은 없지요. 나의 모자람을 누군가는 존중하고 배려해 주고 있는 것이랍니다.」',
+      'Here is how I taught yeok-ji-sa-ji. During the year I ask my class to fill in surveys several times. In October 2024, based on one called “Writing down my heart,” I made a short handout for our morning and closing meetings. Its title was “Rough edges we should let go of together”: words that ignore the moment — harsh words, or judging others carelessly; hogging the standing desk; and being too loud. Underneath, I added the Golden Rule. Many religions and philosophies say almost the same thing, and the version you know best is probably this one: 己所不欲，勿施於人 — what you do not wish for yourself, do not do to others. I wanted my students to see that thinking from another person’s place is not just a Korean virtue. It is one of humanity’s oldest promises — so it can be our class promise, too. At the bottom of the handout I wrote: “No one is perfect. Someone is already respecting, and making room for, my shortcomings.”'),
+  },
+
+  /* 8 ─────────────────────────────── 일곱 빛깔 한눈에 */
   {
     id: 'overview', layout: 'overview', section: SEC.idea,
     title: t('일곱 빛깔, 일곱 가치', 'Seven colors, seven values'),
@@ -203,7 +243,7 @@ export const SLIDES = [
       'Here is the whole rainbow. Red is sharing and career. Orange is encounters and dialogue. Yellow is character, the inner self and peace. Green is play, health and safety. Blue is beauty and harmony — daily habits and our environment. Indigo is learning and inquiry. And violet is communication, self-government and IT. In the plan, a heart marks something we do together, and a star marks a rule we keep. Three hearts or three stars mean: this one matters most. Let me walk you through the colors, one by one.'),
   },
 
-  /* 8 ─────────────────────────────── 빨강 */
+  /* 9 ─────────────────────────────── 빨강 */
   color('red', {
     items: [
       { mark: '♥', icon: '🧩', head: t('1인 1역', 'One person, one role'),
@@ -223,7 +263,7 @@ export const SLIDES = [
       'Red is sharing and career. In the first two weeks, every student takes on one role in the class — one person, one role. Students can also plan their own volunteer projects. The most important item here, with three hearts, is career: in the first semester, students must choose next year’s elective subjects, so I encourage them to explore their aptitudes and interests. My favorite sentence in this section is this one: “Even without a dream right now, every experience you have now will help you later.”'),
   }),
 
-  /* 9 ─────────────────────────────── 주황 */
+  /* 10 ────────────────────────────── 주황 */
   color('orange', {
     items: [
       { mark: '', icon: '🗣️', head: t('학생 · 학부모 상담', 'Counseling students & parents'),
@@ -244,7 +284,7 @@ export const SLIDES = [
       'Orange is about encounters and dialogue. I counsel students and parents, and I have what I call a “lunch date” — I eat lunch with my students during the semester. The three-heart item here is considerate language: use positive words instead of slang, and never take jokes lightly, even between friends, because a small joke can hurt someone, whatever you meant. I also ask students to reframe negative self-talk. Instead of “There’s nothing I can do,” try “I can think of another way.”'),
   }),
 
-  /* 10 ────────────────────────────── 노랑 */
+  /* 11 ────────────────────────────── 노랑 */
   color('yellow', {
     items: [
       { mark: '♥♥♥', icon: '🙇', head: t('인사 예절', 'Greetings'),
@@ -270,7 +310,7 @@ export const SLIDES = [
       'Yellow is character, the inner self and peace. Greetings get three hearts: just saying “hello,” “thank you” and “goodbye” well is half of success. I even teach students how to message a teacher: first a greeting, then who you are — your class, number and name — and then your request, all in one message. Yellow also covers listening, responsibility and initiative. I tell students that the School Life Record is written from what teachers have seen, so the time to show who you are is now, not after the semester ends.'),
   }),
 
-  /* 11 ────────────────────────────── 초록 */
+  /* 12 ────────────────────────────── 초록 */
   color('green', {
     items: [
       { mark: '♥', icon: '🎉', head: t('학급 이벤트', 'Class events'),
@@ -294,7 +334,7 @@ export const SLIDES = [
       'Green is play, health and safety. Class events come from students’ own ideas at our class meetings, and we enjoy school events together. I always tell them: never skip meals, and be careful with sweets on an empty stomach. I ask students to watch their own physical and mental health, and to ask for help — from the school nurse, the Wee Class counseling room, or from me. Green also covers safety: no smoking — we call it “No-dam” — knowing the types of school violence, and no unlicensed e-scooters.'),
   }),
 
-  /* 12 ────────────────────────────── 파랑 */
+  /* 13 ────────────────────────────── 파랑 */
   color('blue', {
     items: [
       { mark: '★★★', icon: '👔', head: t('용의 복장', 'Dress code'),
@@ -316,7 +356,7 @@ export const SLIDES = [
       'Blue is beauty and harmony — daily habits and the space we share. Almost everything here has three stars, because these are the rules we must keep: dress code, arriving on time, attendance and recycling. My favorite line in the whole plan is here: “Recycle as if your own name were written on the trash.” For cleaning, our motto in 2024 was “Our class goes home together,” and during cleaning time the cleaning captain has the same authority as the homeroom teacher.'),
   }),
 
-  /* 13 ────────────────────────────── 남색 */
+  /* 14 ────────────────────────────── 남색 */
   color('indigo', {
     items: [
       { mark: '★', icon: '✏️', head: t('수업 준비', 'Ready for class'),
@@ -337,7 +377,7 @@ export const SLIDES = [
       'Indigo is learning and inquiry. For my first-year students, I wrote: “Whatever your middle-school grades were, start anew.” The basics are simple — be seated when the bell rings, and always bring a pen. We also have a self-directed study hall after school, and a class bookshop: in 2024 it was “Bookshop 107” for Class 1-7, and now it is “Bookshop 202.” Students also give a three-minute speech, and work in groups on a collective-intelligence project.'),
   }),
 
-  /* 14 ────────────────────────────── 보라 */
+  /* 15 ────────────────────────────── 보라 */
   color('violet', {
     items: [
       { mark: '★★★', icon: '📱', head: t('휴대폰', 'Phones'),
@@ -362,7 +402,7 @@ export const SLIDES = [
       'Violet is communication, self-government and IT — and as an informatics teacher, I care about this one in particular. Phones go into the phone bag in the morning, and laptops and tablets are off by default. Students run their own class government, with pledges and posters. And here is a small rule: in our class group chat, you don’t reply to a notice — you leave a heart. If notices aren’t read, the closing meeting gets longer, and everyone goes home later. And if anyone sees hateful posts, they tell an adult right away. We protect each other.'),
   }),
 
-  /* 15 ────────────────────────────── 실제 배부 자료 */
+  /* 16 ────────────────────────────── 실제 배부 자료 */
   {
     id: 'handout', layout: 'handout', section: SEC.practice,
     title: t('3월 첫 주에 나눠 준 실제 자료', 'The real handout from the first week of March'),
@@ -380,7 +420,7 @@ export const SLIDES = [
       'This is the real handout — page one of four from my 2024 plan. You can see the wordplay title at the top, the three principles, and then the table: color, meaning and practices. Notice the hearts and stars. This was our orientation material in March, so students met the rainbow in their very first week of school.'),
   },
 
-  /* 16 ────────────────────────────── 대표 실천 */
+  /* 17 ────────────────────────────── 대표 실천 */
   {
     id: 'practices', layout: 'practices', section: SEC.practice,
     title: t('무지개 속 대표 실천', 'Signature practices inside the rainbow'),
@@ -400,7 +440,57 @@ export const SLIDES = [
       'Here are some signature practices, each with its color: lunch dates, one role for everyone, three-minute speeches, collective-intelligence projects, our class bookshop, the heart rule in the group chat, the phone bag, and the cleaning captain. None of these is unusual on its own. What the rainbow does is give each one a place — and a reason.'),
   },
 
-  /* 17 ────────────────────────────── 돌아보며 */
+  /* 18 ────────────────────────────── 학생들이 고른 한 단어 */
+  // 근거: 2024 1학년 7반 학급 문집 4쪽 「우리반을 한 단어로 표현하자면?」(학생 답 33칸, 학생 글 그대로).
+  //  ⚠ 문집의 「사랑」 칸은 학생 실명이 들어 있어 싣지 않는다. 사진을 넣을 때도 그 칸은 가린다.
+  //  거친 말(또라이)과 뜻이 헷갈리는 답(공허함 등)은 칩에서 뺐다 — 노트의 「서른 개 남짓」 에는 들어 있다.
+  {
+    id: 'voices', layout: 'voices', section: SEC.wrap,
+    title: t('학생들이 고른 한 단어', 'Our class in one word — by the students'),
+    lead: t('학년 말, 학생들이 직접 엮은 학급 문집의 첫 꼭지 — **「우리 반을 한 단어로 표현하자면?」**',
+      'From the class anthology my students made at the end of the year — **“Describe our class in one word.”**'),
+    featured: [
+      { color: 'red', word: t('무지개', 'Rainbow'),
+        why: t('각자의 색을 갖고 있는 친구들이 모여 웃으며 지내던 우리 반의 모습이 무지개처럼 예뻤기 때문이다.',
+          'Friends, each with a color of their own, laughing together — our class was as beautiful as a rainbow.') },
+      { color: 'orange', word: t('비빔밥', 'Bibimbap'),
+        why: t('모두 서로 다른 성격을 가지고 모였지만 조화가 엄청 잘 되기 때문.',
+          'We all came with different personalities, yet we mix together really well.') },
+      { color: 'yellow', word: t('오케스트라', 'Orchestra'),
+        why: t('각자의 역할을 잘하기 때문이다.', 'Everyone plays their own part well.') },
+      { color: 'green', word: t('공존', 'Coexistence'),
+        why: t('다 다르지만 공존하고 있기 때문이다.', 'We are all different, yet we live together.') },
+      { color: 'blue', word: t('물', 'Water'),
+        why: t('아무리 쪼개져도 다시 모이는 물처럼 우리 반도 같다.', 'Like water — however often we split apart, we flow back together.') },
+      { color: 'violet', word: t('무지개', 'Rainbow'),
+        why: t('서로 다른 성격과 매력을 가졌지만, 무지개의 일곱 색깔처럼 함께 있을 때 조화롭다.',
+          'Different personalities and charms — but like the seven colors of a rainbow, we are in harmony together.') },
+    ],
+    moreHead: t('그 밖의 답', 'Other answers'),
+    words: [
+      { word: t('시끌벅적', 'Bustling') }, { word: t('탄산', 'Fizzy soda') }, { word: t('주사위', 'Dice') },
+      { word: t('개성', 'Individuality') }, { word: t('매력', 'Charm') }, { word: t('점', 'Dots') },
+      { word: t('양파', 'Onion') }, { word: t('두루치기', 'Stir-fry') }, { word: t('짬뽕', 'Medley') },
+      { word: t('좋은 친구', 'Good friends') }, { word: t('활기', 'Lively') }, { word: t('장난꾸러기들', 'Pranksters') },
+      { word: t('자유분방', 'Free spirits') }, { word: t('시장', 'Marketplace') }, { word: t('소음', 'Noise') },
+      { word: t('「수업 시간에만 조용하다」', '“Quiet only in class”') },
+      { word: t('대환장', 'Total chaos'), fun: true },
+      { word: t('불가사의', 'A mystery'), fun: true },
+      { word: t('무개지 — 「무지개는 아닌 것 같다」', 'Rianbow — “not quite a rainbow”'), fun: true },
+    ],
+    photos: [
+      { key: 'anthology-page', label: t('문집 「우리 반을 한 단어로」 쪽', 'The anthology page') },
+      { key: 'cake', label: t('종업식 날 학생들이 준비한 케이크', 'The cake from my students on the last day'),
+        caption: t('「1년 동안 감사했습니다! 사랑해요」 — 1학년 7반', '“Thank you for this year! We love you.” — Class 1-7') },
+    ],
+    punch: t('「무지개」라고 쓴 학생은 둘뿐이었지만, 많은 답이 같은 말을 합니다 — ==서로 다르지만, 함께==.',
+      'Only two students wrote “rainbow” — but many answers say the same thing: ==different, yet together==.'),
+    notes: t(
+      '학년 말에 학생들이 편찬위원회를 꾸려 180쪽이 넘는 학급 문집을 만들었습니다. 그 첫 꼭지가 「우리 반을 한 단어로 표현하자면?」이었습니다. 서른 개 남짓한 답 가운데 「무지개」라고 쓴 학생은 둘이었습니다. 한 학생은 「각자의 색을 가진 친구들이 모여 웃으며 지내던 모습이 무지개처럼 예뻤다」고 썼습니다. 그런데 무지개라는 말을 쓰지 않은 답들도 같은 이야기를 합니다. 비빔밥 — 서로 다른 성격인데 잘 섞인다. 오케스트라 — 저마다 맡은 역할을 잘한다. 공존 — 다 다르지만 함께 산다. 물 — 아무리 쪼개져도 다시 모인다. 물론 솔직한 답도 있었습니다. 「대환장」, 「불가사의」, 그리고 글자를 뒤섞은 「무개지」 — 무지개는 아닌 것 같다고요. 저는 이 답들도 좋았습니다. 무지개가 외워서 말하는 구호가 아니라, 학생들이 자기 말로 다시 말할 수 있는 생각이 되었다는 뜻이니까요. 그리고 종업식 날, 학생들은 무지개를 그려 넣은 케이크를 들고 왔습니다.',
+      'At the end of the year, my students formed an editorial committee and made a class anthology of more than 180 pages. Its first section asked: “Describe our class in one word.” Out of about thirty answers, only two students wrote “rainbow.” One wrote that friends, each with a color of their own, laughing together, made our class as beautiful as a rainbow. But many answers that never used the word say the same thing. Bibimbap — the Korean mixed-rice dish: different personalities, mixed well. Orchestra: everyone plays their part. Coexistence: all different, yet living together. Water: however often we split apart, we flow back together. Of course, there were honest ones, too — “total chaos,” “a mystery,” and my favorite, a scrambled word that means “not quite a rainbow.” I loved those as well. They tell me the rainbow was not a slogan my students memorized; it became an idea they could say again in their own words. And on the last day of school, they brought me a cake — with rainbows drawn on it.'),
+  },
+
+  /* 19 ────────────────────────────── 돌아보며 */
   {
     id: 'reflection', layout: 'reflection', section: SEC.wrap,
     title: t('무지개 틀이 하는 일', 'What the rainbow frame does'),
@@ -414,14 +504,12 @@ export const SLIDES = [
       { icon: '🔁', head: t('해마다 다시 쓰기 쉬움', 'Easy to renew'),
         body: t('1학년(2024)에서 2학년(2026)으로 가도 같은 틀이 그대로 통합니다.', 'From a grade-10 class (2024) to a grade-11 class (2026), the same frame still works.') },
     ],
-    todo: t('【확인】 우리 반 이야기 — 학생 반응 · 에피소드 · 설문 결과를 src/slides.js 의 이 칸에 넣어 주세요.',
-      '[To add] Voices from my classroom — student reactions, stories or survey results.'),
     notes: t(
       '돌아보면 무지개 틀은 네 가지 일을 합니다. 함께 쓰는 말을 줍니다 — 모든 약속에 색깔과 가치가 붙어 있습니다. 가치를 먼저 세웁니다 — 색깔마다 의미가 먼저 오고, 활동이 약속 옆에 놓입니다. 학교생활 일곱 영역을 고르게 챙깁니다. 그리고 해마다 다시 쓰기 쉽습니다.',
       'Looking back, here is what I think the rainbow frame does. It gives us a shared language — every rule comes with a color and a value. It puts values first: each color starts with a meaning, and activities stand right next to rules. It keeps seven areas of school life in balance. And it is easy to renew from one year to the next.'),
   },
 
-  /* 18 ────────────────────────────── 여러분의 교실로 */
+  /* 20 ────────────────────────────── 여러분의 교실로 */
   {
     id: 'adapt', layout: 'adapt', section: SEC.wrap,
     title: t('여러분의 교실로 옮기려면', 'Bringing it to your classroom'),
@@ -450,7 +538,7 @@ export const SLIDES = [
       'If you would like to try this in your own classroom, there are three steps. First, choose your values — it doesn’t have to be seven. Second, sort your rules under those values, so every rule has a reason, and put shared activities next to the rules. Third, give it a name your students will remember. Shall we try a quick quiz? Arriving by 8:50 — which color? … Blue: daily habits. And a lunch date? Orange: encounters and dialogue.'),
   },
 
-  /* 19 ────────────────────────────── 감사합니다 */
+  /* 21 ────────────────────────────── 감사합니다 */
   {
     id: 'thanks', layout: 'thanks',
     big: '謝謝大家',

@@ -199,7 +199,39 @@ mark.hl { background: linear-gradient(transparent 55%, #ffe58a 55%); color: inhe
 .pr-aside { font-size: 17px; color: var(--sub); }
 .pr-arrow { flex: none; align-self: center; font-size: 40px; font-weight: 900; color: #c9bfa8; }
 
-/* ═════════════════════════ 7 한눈에 ═════════════════════════ */
+/* ═════════════════════════ 사진 칸 (여러 장에서 함께 쓴다) ═════════════════════════ */
+/* 사진이 없으면 빨간 점선 칸 — src/assets/photos/<열쇠>.jpg 를 넣으면 그 자리에 그림이 뜬다 */
+.photo { margin: 0; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.photo img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: contain; border-radius: 12px; }
+.photo img.zoomable { cursor: zoom-in; }
+.photo figcaption { font-size: 16px; font-weight: 700; color: var(--sub); text-align: center; line-height: 1.3; }
+.ph-empty { flex: 1; min-height: 0; border: 3px dashed #e57373; background: #fff5f5; color: #c62828; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; }
+.ph-ico { font-size: 38px; line-height: 1; }
+.ph-label { font-size: 17px; font-weight: 800; line-height: 1.3; }
+.ph-path { font-size: 13px; font-family: Consolas, 'Courier New', monospace; opacity: .85; word-break: break-all; }
+.zoom.photo-zoom { inset: 0; align-items: center; padding: 20px; }
+.zoom.photo-zoom img { width: auto; max-width: 100%; max-height: 100%; align-self: center; }
+
+/* ═════════════════════════ 7 역지사지 · 황금률 ═════════════════════════ */
+.gd { flex: 1; min-height: 0; display: grid; grid-template-columns: 262px 1fr; gap: 26px; }
+.gd-main { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.gd-flow { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.gd-step { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; font-size: 17px; font-weight: 750; }
+.gd-step b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font-size: 15px; font-weight: 900; }
+.gd-arrow { font-size: 22px; font-weight: 900; color: #c9bfa8; }
+.gd-head { font-size: 19px; font-weight: 850; margin-top: 2px; }
+.gd-rules { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 10px; flex: 1; min-height: 0; }
+.gd-rule { display: flex; flex-direction: column; gap: 3px; min-height: 0; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; }
+.gd-rule.key { background: var(--yellow-t); border-color: var(--yellow); }
+.gd-trad { font-size: 15px; font-weight: 850; letter-spacing: .04em; color: var(--sub); }
+.gd-rule.key .gd-trad { color: var(--yellow-d); }
+.gd-zh { font-size: 23px; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--yellow-d); }
+.gd-text { font-size: 17px; font-weight: 650; line-height: 1.36; }
+.gd-src { margin-top: auto; font-size: 14px; color: var(--sub); }
+.gd-quote { margin: 0; background: #fffaf0; border-left: 6px solid var(--yellow); border-radius: 12px; padding: 9px 18px; font-size: 18px; line-height: 1.4; }
+
+/* ═════════════════════════ 8 한눈에 ═════════════════════════ */
 .ov { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: -6px; }
 .ov-cards { width: 100%; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
 .ov-card { border: 0; border-radius: 16px; padding: 14px 8px; min-height: 148px; background: var(--c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; text-align: center; font-family: var(--font); }
@@ -214,7 +246,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .legend .star { color: #e6a100; }
 .lg.hint { color: var(--violet-d); font-weight: 700; }
 
-/* ═════════════════════════ 8~14 색깔 ═════════════════════════ */
+/* ═════════════════════════ 9~15 색깔 ═════════════════════════ */
 .c-layout { display: grid; grid-template-columns: 420px 1fr; height: 100%; }
 .c-side { position: relative; background: linear-gradient(160deg, var(--c), var(--c-d)); color: #fff; padding: 34px 36px 30px; display: flex; flex-direction: column; overflow: hidden; }
 [data-color='yellow'] .c-side { background: linear-gradient(160deg, #ffd84d, var(--yellow)); color: var(--ink); }
@@ -272,7 +304,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .x-react em { font-style: normal; font-size: 14px; color: var(--sub); }
 .x-pun-big { font-size: 40px; font-weight: 950; }
 
-/* ═════════════════════════ 15 배부 자료 ═════════════════════════ */
+/* ═════════════════════════ 16 배부 자료 ═════════════════════════ */
 .ho { display: grid; grid-template-columns: 410px 1fr; gap: 46px; flex: 1; min-height: 0; align-items: center; }
 .ho-pic { position: relative; display: flex; justify-content: center; }
 .ho-img { height: 500px; width: auto; display: block; border-radius: 4px; box-shadow: 0 16px 34px -14px rgba(0,0,0,.45), 0 0 0 1px #ddd; transform: rotate(-1.5deg); cursor: zoom-in; background: #fff; }
@@ -286,7 +318,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .zoom { position: absolute; inset: -8px 0 -44px 0; z-index: 10; background: rgba(17,19,26,.9); overflow: auto; display: flex; justify-content: center; padding: 24px; cursor: zoom-out; }
 .zoom img { width: 860px; height: auto; align-self: flex-start; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
 
-/* ═════════════════════════ 16 대표 실천 ═════════════════════════ */
+/* ═════════════════════════ 17 대표 실천 ═════════════════════════ */
 /* 3칸씩 늘어놓고, 마지막 줄이 덜 차면 가운데로 모은다 */
 .grid3 { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; flex: 1; align-content: center; }
 .grid3 > * { flex: 0 0 calc((100% - 28px) / 3); }
@@ -296,7 +328,22 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .pcard p { font-size: 18px; color: var(--sub); margin-top: 4px; }
 .p-tag { position: absolute; right: 10px; top: 10px; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
 
-/* ═════════════════════════ 17 돌아보며 ═════════════════════════ */
+/* ═════════════════════════ 18 학생들이 고른 한 단어 ═════════════════════════ */
+.vc { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 270px; gap: 22px; }
+.vc-main { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.vc-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vc-card { background: var(--card); border: 2px solid var(--c-t); border-top: 6px solid var(--c); border-radius: 16px; padding: 8px 14px 12px; }
+.vc-word { font-size: 25px; font-weight: 900; color: var(--c-d); line-height: 1.25; }
+.vc-why { font-size: 16.5px; line-height: 1.38; margin-top: 4px; }
+.vc-wall { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 6px 8px; }
+.vc-more { font-size: 15px; font-weight: 850; letter-spacing: .04em; color: var(--sub); margin-right: 2px; }
+.vc-chip { font-size: 16px; font-weight: 700; line-height: 1.3; background: #f3eee2; border-radius: 999px; padding: 3px 12px; }
+.vc-chip.fun { background: var(--violet-t); color: var(--violet-d); }
+.vc-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.vc-photo { flex: 1; }
+.vc-punch { font-size: 21px; font-weight: 750; text-align: center; }
+
+/* ═════════════════════════ 19 돌아보며 ═════════════════════════ */
 .grid2.tight .card { padding: 22px 26px; }
 .grid2.tight .card h3 { font-size: 27px; }
 .grid2.tight .card p { font-size: 21.5px; }
@@ -304,7 +351,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .voices { margin-top: auto; display: flex; gap: 14px; }
 .voices blockquote { margin: 0; flex: 1; background: #fffaf0; border-left: 6px solid var(--orange); border-radius: 12px; padding: 12px 16px; font-size: 19px; }
 
-/* ═════════════════════════ 18 옮기려면 ═════════════════════════ */
+/* ═════════════════════════ 20 옮기려면 ═════════════════════════ */
 .adapt { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; align-items: center; }
 .steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 .steps li { display: flex; gap: 18px; align-items: flex-start; }
@@ -324,7 +371,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .qcard.open .q-back { display: flex; }
 .quiz-hint { font-size: 16px; color: var(--violet-d); font-weight: 700; margin-top: 12px; text-align: center; }
 
-/* ═════════════════════════ 19 감사합니다 ═════════════════════════ */
+/* ═════════════════════════ 21 감사합니다 ═════════════════════════ */
 .l-thanks { background: radial-gradient(ellipse at 50% 120%, #fff1d6 0%, var(--paper) 62%); }
 .thanks-arc { position: absolute; left: 50%; bottom: -300px; transform: translateX(-50%); }
 .thanks { position: absolute; left: 0; right: 0; top: 70px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
