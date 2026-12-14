@@ -125,6 +125,56 @@ const LAYOUTS = {
     ];
   },
 
+  /* 여는 질문 — 거대한 변화 앞에서, 더욱 중요해지는 가치 */
+  question(sl, ctx) {
+    const { lang } = ctx;
+    return [
+      head(sl, ctx),
+      h('div', { class: 'qn' },
+        h('div', { class: 'qn-changes' }, sl.changes.map((c, i) => h('span', { class: 'qn-chg pop', style: { animationDelay: `${i * 120}ms` } },
+          h('span', { class: 'emo', 'aria-hidden': 'true' }, c.icon), L(c.text, lang)))),
+        h('p', { class: 'qn-q pop', style: { animationDelay: '260ms' } }, rich(L(sl.question, lang))),
+        h('div', { class: 'qn-ans' },
+          h('div', { class: 'qn-ans-h' }, '🧭 ', L(sl.answerHead, lang)),
+          h('ul', { class: 'qn-vals' }, sl.values.map((v, i) => h('li', { class: `qn-val pop c-${v.color}`, style: { animationDelay: `${700 + i * 120}ms` } },
+            h('span', { class: 'emo', 'aria-hidden': 'true' }, v.icon),
+            h('b', null, L(v.word, lang))))))),
+    ];
+  },
+
+  /* 지식과 입시에서, 삶의 교육으로 */
+  life(sl, ctx) {
+    const { lang } = ctx;
+    const box = (b, cls, delay) => h('div', { class: `lf-box ${cls} pop`, style: { animationDelay: `${delay}ms` } },
+      h('span', { class: 'emo', 'aria-hidden': 'true' }, b.icon), h('b', null, L(b.head, lang)));
+    return [
+      head(sl, ctx),
+      h('div', { class: 'lf-main' },
+        h('div', { class: 'lf-shift' }, box(sl.from, 'from', 0), h('div', { class: 'lf-arrow', 'aria-hidden': 'true' }, '→'), box(sl.to, 'to', 220)),
+        h('div', { class: 'lf-needs' },
+          h('div', { class: 'lf-needs-h' }, L(sl.needsHead, lang)),
+          h('ul', null, sl.needs.map((n, i) => h('li', { class: 'lf-need pop', style: { animationDelay: `${420 + i * 100}ms` } },
+            h('span', { class: 'emo', 'aria-hidden': 'true' }, n.icon),
+            h('div', null, h('b', null, L(n.head, lang)), h('div', { class: 'lf-need-s' }, L(n.body, lang)))))))),
+      h('p', { class: 'lf-honest' }, rich(L(sl.honest, lang))),
+    ];
+  },
+
+  /* 담임은 성적만 보지 않습니다 — 일곱 빛깔 가운데 공부는 한 빛깔 */
+  whole(sl, ctx) {
+    const { lang } = ctx;
+    return [
+      head(sl, ctx, h('p', { class: 'lead' }, rich(L(sl.lead, lang)))),
+      h('ul', { class: 'wh-band' }, sl.aspects.map((a, i) => h('li', { class: `wh-seg pop c-${a.color}${a.here ? ' here' : ''}`, style: { animationDelay: `${i * 70}ms` } },
+        a.here ? h('span', { class: 'wh-here' }, L(sl.hereTag, lang)) : null,
+        h('span', { class: 'emo', 'aria-hidden': 'true' }, a.icon),
+        h('b', null, L(a.text, lang))))),
+      h('div', { class: 'grid2 wh-out' }, sl.outcomes.map((o, i) => h('div', { class: 'card pop', style: { animationDelay: `${600 + i * 120}ms` } },
+        h('div', { class: 'wh-ico emo', 'aria-hidden': 'true' }, o.icon),
+        h('div', null, h('h3', null, L(o.head, lang)), h('p', null, rich(L(o.body, lang))))))),
+    ];
+  },
+
   /* 제가 맡아 온 반 */
   journey(sl, ctx) {
     const { lang } = ctx;
@@ -279,9 +329,8 @@ const LAYOUTS = {
         h('span', { class: 'ov-name' }, L(c.name, lang)),
         h('span', { class: 'ov-m' }, L(c.meaning, lang)),
         c.sub ? h('span', { class: 'ov-sub' }, `(${L(c.sub, lang)})`) : null)))),
-      h('div', { class: 'legend' },
-        sl.legend.map((g) => h('span', { class: 'lg' }, h('b', { class: g.mark.includes('★') && !g.mark.includes('♥') ? 'star' : 'heart' }, g.mark), ' ', L(g.text, lang))),
-        ctx.still ? null : h('span', { class: 'lg hint' }, '👆 ', L(sl.hint, lang))),
+      // ♥★ 범례는 뺐다(2026-12-14) — 색깔 장의 꼬리표가 글로 뜻을 말해 준다
+      ctx.still ? null : h('div', { class: 'legend' }, h('span', { class: 'lg hint' }, '👆 ', L(sl.hint, lang))),
     ];
   },
 
@@ -298,13 +347,18 @@ const LAYOUTS = {
       sl.sub ? h('div', { class: 'c-sub' }, `(${L(sl.sub, lang)})`) : null,
       h('div', { class: 'c-spacer' }),
       extraBlock(sl, lang));
-    const list = h('div', { class: 'c-main' },
+    const items = h('ul', { class: `c-items n${sl.items.length}` }, sl.items.map((it, i) => h('li', { class: 'c-item', style: { animationDelay: `${150 + i * 90}ms` } },
+      h('span', { class: 'c-icon', 'aria-hidden': 'true' }, it.icon),
+      h('div', { class: 'c-txt' },
+        h('h3', null, h('span', null, L(it.head, lang)), markTag(it.mark, lang)),
+        h('p', null, rich(L(it.body, lang)))))));
+    // 사진이 있으면 항목 오른쪽에 사진 칸을 세로로 쌓는다(주황 — 학생들과 함께 정한 가이드라인)
+    const photos = sl.photos ? h('div', { class: 'c-photos pop', style: { animationDelay: '450ms' } },
+      sl.photosHead ? h('div', { class: 'c-photos-h' }, L(sl.photosHead, lang)) : null,
+      sl.photos.map((ph) => photoSlot(ph, ctx, 'c-photo'))) : null;
+    const list = h('div', { class: `c-main${photos ? ' has-photos' : ''}` },
       h('div', { class: 'kicker' }, L(sl.section, lang)),
-      h('ul', { class: `c-items n${sl.items.length}` }, sl.items.map((it, i) => h('li', { class: 'c-item', style: { animationDelay: `${150 + i * 90}ms` } },
-        h('span', { class: 'c-icon', 'aria-hidden': 'true' }, it.icon),
-        h('div', { class: 'c-txt' },
-          h('h3', null, h('span', null, L(it.head, lang)), markTag(it.mark, lang)),
-          h('p', null, rich(L(it.body, lang))))))));
+      photos ? h('div', { class: 'c-body' }, items, photos) : items);
     return [h('div', { class: 'c-layout' }, side, list)];
   },
 
