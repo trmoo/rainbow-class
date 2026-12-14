@@ -274,8 +274,14 @@ mark.hl { background: linear-gradient(transparent 55%, #ffe58a 55%); color: inhe
 
 /* ═════════════════════════ 11 역지사지 · 황금률 ═════════════════════════ */
 .gd { flex: 1; min-height: 0; display: grid; grid-template-columns: 262px 1fr; gap: 26px; }
-.gd-main { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.gd-flow { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.gd-photos { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.gd-photo { flex: 1; }
+.gd-photo-0 { flex: 1.35; }  /* 세로로 긴 가이드라인 사진에 조금 더 */
+.gd-photo figcaption { font-size: 15px; }
+.gd-photo .ph-ico { font-size: 28px; }
+.gd-photo .ph-label { font-size: 15px; }
+.gd-main { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+.gd-flow { display: flex; align-items: center; gap: 8px; white-space: nowrap; margin-bottom: 12px; }
 .gd-step { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; font-size: 17px; font-weight: 750; }
 .gd-step b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font-size: 15px; font-weight: 900; }
 .gd-arrow { font-size: 22px; font-weight: 900; color: #c9bfa8; }

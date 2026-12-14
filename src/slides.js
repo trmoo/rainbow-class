@@ -285,14 +285,23 @@ export const SLIDES = [
 
   /* 11 ────────────────────────────── 역지사지를 가르친 방법 — 황금률 */
   // 근거: 2024-10 조·종례 훈화 자료 「#같이 버려야 할 모난 모습」(작성 근거: 학급 설문 「내 마음의 받아쓰기」 24.10.11.)
+  //  「내 마음의 받아쓰기」 는 학년 초에 정한 학급 가이드라인을 바탕으로 학생이 스스로를 돌아보는 활동이다(2026-12-14 선생님 설명).
+  //  그래서 흐름 첫 단계에 3월 가이드라인을 두고, 왼쪽 위에 우리 반 게시판 사진(운영 계획 · 가이드라인 · 포스트잇이 한 판에)을 싣는다.
+  //  ⚠ 게시판 사진에는 이전 학교 이름(인스타그램 · 이용 규칙 포스터) · 학번과 이름(회장 후보 포스터) · 서약서 성명 · 운영 계획의 연락처가 있다 — 모두 가린 뒤 넣을 것.
   //  ⚠ 그 자료는 이슬람교 문장의 출처를 「코란」 이라 적었으나 실제로는 하디스(나와위 40선 13번)다 — 여기서는 하디스로 적는다.
   {
     id: 'golden', layout: 'golden', section: SEC.idea,
     title: t('{{易地思之}}, 이렇게 가르쳤습니다', 'How I taught {{易地思之}}'),
-    photo: { key: 'golden-rule', label: t('2024년 10월 조·종례 훈화 자료', 'My homeroom talk handout, October 2024') },
+    photos: [
+      { key: 'class-board', label: t('우리 반 게시판 (학급 운영 계획 · 함께 정한 가이드라인)', 'Our class board (class plan & the guidelines we made)'),
+        caption: t('우리 반 게시판', 'Our class board') },
+      { key: 'golden-rule', label: t('2024년 10월 조·종례 훈화 자료', 'My homeroom talk handout, October 2024'),
+        caption: t('10월 · 조·종례 훈화 자료', 'October: my homeroom talk handout') },
+    ],
     flow: [
-      t('학급 설문 「내 마음의 받아쓰기」', 'Survey: “Writing down my heart”'),
-      t('함께 버릴 「모난 모습」 셋', 'Three “rough edges” to drop'),
+      t('3월 · 함께 정한 가이드라인', 'March: class guidelines'),
+      t('「내 마음의 받아쓰기」로 돌아보기', 'Looking back: “Writing down my heart”'),
+      t('버릴 「모난 모습」 셋', 'Three “rough edges”'),
       t('황금률로 풀기', 'The Golden Rule'),
     ],
     rulesHead: t('황금률 — 여러 종교와 사상이 같은 말을 합니다', 'The Golden Rule — many traditions say the same thing'),
@@ -319,8 +328,8 @@ export const SLIDES = [
     quote: t('완벽한 사람은 없지요. **나의 모자람을 누군가는 존중하고 배려해 주고 있는 것**이랍니다.',
       'No one is perfect. **Someone is already respecting — and making room for — my shortcomings.**'),
     notes: t(
-      '역지사지를 저는 이렇게 가르쳤습니다. 저는 학기 중에 학급 설문을 여러 번 받습니다. 2024년 10월에는 「내 마음의 받아쓰기」라는 설문 결과를 근거로 조·종례 훈화 자료를 만들었습니다. 제목은 「같이 버려야 할 모난 모습」입니다. 때를 가리지 않는 말, 험한 말, 상대를 함부로 평가하는 말. 키다리 책상 — 서서 공부하는 책상 — 을 혼자 오래 쓰는 것. 그리고 너무 큰 목소리. 그 아래에 황금률을 붙였습니다. 여러 종교와 사상이 거의 같은 말을 합니다. 여러분께 가장 익숙한 문장은 아마 이것일 겁니다. 己所不欲，勿施於人 — 내가 원하지 않는 것을 남에게 하지 말라. 처지를 바꾸어 생각하는 일은 한국만의 덕목이 아니라 인류가 오래 지켜 온 약속이고, 그래서 우리 반의 약속도 될 수 있다는 것을 보여 주고 싶었습니다. 자료 맨 아래에는 이렇게 적었습니다. 「완벽한 사람은 없지요. 나의 모자람을 누군가는 존중하고 배려해 주고 있는 것이랍니다.」',
-      'Here is how I taught yeok-ji-sa-ji. During the year I ask my class to fill in surveys several times. In October 2024, based on one called “Writing down my heart,” I made a short handout for our morning and closing meetings. Its title was “Rough edges we should let go of together”: words that ignore the moment — harsh words, or judging others carelessly; hogging the standing desk; and being too loud. Underneath, I added the Golden Rule. Many religions and philosophies say almost the same thing, and the version you know best is probably this one: 己所不欲，勿施於人 — what you do not wish for yourself, do not do to others. I wanted my students to see that thinking from another person’s place is not just a Korean virtue. It is one of humanity’s oldest promises — so it can be our class promise, too. At the bottom of the handout I wrote: “No one is perfect. Someone is already respecting, and making room for, my shortcomings.”'),
+      '역지사지를 저는 이렇게 가르쳤습니다. 3월에 학생들과 함께 학급 가이드라인을 정합니다. 「화목한 반」을 위해 할 말과 할 일입니다. 왼쪽 위 사진이 우리 반 게시판인데, 무지개 학급 운영 계획 바로 아래에 그 가이드라인과 「이런 반이면 좋겠다!」 포스트잇이 함께 붙어 있습니다. 그리고 학기 중에 「내 마음의 받아쓰기」라는 활동을 합니다. 학년 초에 우리가 정한 가이드라인을 바탕으로, 나는 잘 지키고 있는지 스스로 돌아보는 시간입니다. 2024년 10월에는 그 결과를 근거로 조·종례 훈화 자료를 만들었습니다. 제목은 「같이 버려야 할 모난 모습」입니다. 때를 가리지 않는 말, 험한 말, 상대를 함부로 평가하는 말. 키다리 책상 — 서서 공부하는 책상 — 을 혼자 오래 쓰는 것. 그리고 너무 큰 목소리. 그 아래에 황금률을 붙였습니다. 여러 종교와 사상이 거의 같은 말을 합니다. 여러분께 가장 익숙한 문장은 아마 이것일 겁니다. 己所不欲，勿施於人 — 내가 원하지 않는 것을 남에게 하지 말라. 처지를 바꾸어 생각하는 일은 한국만의 덕목이 아니라 인류가 오래 지켜 온 약속이고, 그래서 우리 반의 약속도 될 수 있다는 것을 보여 주고 싶었습니다. 자료 맨 아래에는 이렇게 적었습니다. 「완벽한 사람은 없지요. 나의 모자람을 누군가는 존중하고 배려해 주고 있는 것이랍니다.」',
+      'Here is how I taught yeok-ji-sa-ji. In March, my students and I make our class guidelines together: what to say and what to do for “a harmonious class.” The photo at the top left is our class board: the guidelines and our “class we wish for” sticky notes hang right below the rainbow class plan. Then, during the year, we do an activity called “Writing down my heart.” Students look back on themselves against the guidelines we made at the start of the year — am I keeping them? In October 2024, based on what they wrote, I made a short handout for our morning and closing meetings. Its title was “Rough edges we should let go of together”: words that ignore the moment — harsh words, or judging others carelessly; hogging the standing desk; and being too loud. Underneath, I added the Golden Rule. Many religions and philosophies say almost the same thing, and the version you know best is probably this one: 己所不欲，勿施於人 — what you do not wish for yourself, do not do to others. I wanted my students to see that thinking from another person’s place is not just a Korean virtue. It is one of humanity’s oldest promises — so it can be our class promise, too. At the bottom of the handout I wrote: “No one is perfect. Someone is already respecting, and making room for, my shortcomings.”'),
   },
 
   /* 12 ────────────────────────────── 일곱 빛깔 한눈에 */
@@ -394,8 +403,8 @@ export const SLIDES = [
       { mark: '', icon: '✅', head: t('책임감', 'Responsibility'),
         body: t('사회에 나가면 누구에게나 역할이 있습니다. 1인 1역과 청소를 책임 있게.', 'Out in society, everyone has a role. Take your class role and cleaning seriously.') },
       { mark: '♥♥♥', icon: '🙋', head: t('적극성과 주체성', 'Initiative & ownership'),
-        body: t('수업 활동과 수행평가를 대충 하지 않습니다. 기록은 선생님이 지켜본 모습이라, 나중에 고쳐 달라고 할 수 없습니다.',
-          'Do class activities and assessments sincerely. Teachers record what they have seen — you cannot ask them to rewrite it later.') },
+        body: t('수업 활동과 수행평가를 대충 하지 않습니다.',
+          'Do class activities and assessments sincerely.') },
     ],
     message: {
       head: t('선생님께 메시지를 보낼 때', 'When you message a teacher'),
@@ -415,8 +424,8 @@ export const SLIDES = [
       { mark: '♥', icon: '🎉', head: t('학급 이벤트', 'Class events'),
         body: t('좋은 아이디어는 학급 회의에서 누구나 제안합니다.', 'Anyone can propose an idea at our class meeting.') },
       { mark: '♥', icon: '🏫', head: t('함께하는 학교 행사', 'School events together'),
-        body: t('현장체험학습 · 체육한마당 · 학교 축제(2024), 수학여행 · 체육한마당 · 동아리 축제(2026)',
-          'Field trip, sports day, school festival (2024); school trip, sports day, club festival (2026)') },
+        body: t('현장체험학습 · 수학여행 · 체육한마당 · 학교 축제 · 동아리 축제',
+          'Field trips, school trips, sports day, the school festival and the club festival') },
       { mark: '★', icon: '🍚', head: t('식사', 'Meals'),
         body: t('밥은 꼭 먹기! 공복에 단 음식은 「당 스파이크」를 부릅니다.', 'Never skip meals! Sweets on an empty stomach bring a “sugar spike.”') },
       { mark: '♥', icon: '🩺', head: t('몸과 마음의 건강', 'Body & mind'),
@@ -597,15 +606,15 @@ export const SLIDES = [
       { icon: '🗣️', head: t('함께 쓰는 말', 'A shared language'),
         body: t('모든 약속에 색깔이 있어, 규칙을 말할 때 그 뒤의 가치를 함께 말하게 됩니다.', 'Every rule has a color, so talking about a rule means talking about the value behind it.') },
       { icon: '🌱', head: t('가치가 먼저', 'Values first'),
-        body: t('색깔마다 금지보다 의미가 먼저 오고, 함께하는 활동(♥)이 지킬 약속(★) 옆에 놓입니다.', 'Each color begins with a meaning, not a prohibition, and activities (♥) sit right next to rules (★).') },
+        body: t('색깔마다 「하지 마라」보다 「왜」가 먼저 옵니다. 지킬 약속만이 아니라 함께하는 활동도 같은 색 안에 담깁니다.', 'Each color starts with “why,” not “don’t.” And it holds not only rules to keep, but things we do together.') },
       { icon: '⚖️', head: t('빠짐없이, 고르게', 'Balanced, nothing left out'),
         body: t('진로 · 관계 · 인성 · 건강 · 생활 · 학업 · 디지털, 일곱 영역을 고루 챙깁니다.', 'Career, relationships, character, health, habits, learning and digital life — seven areas, in balance.') },
       { icon: '🔁', head: t('해마다 다시 쓰기 쉬움', 'Easy to renew'),
         body: t('1학년(2024)에서 2학년(2026)으로 가도 같은 틀이 그대로 통합니다.', 'From a grade-10 class (2024) to a grade-11 class (2026), the same frame still works.') },
     ],
     notes: t(
-      '돌아보면 무지개 틀은 네 가지 일을 합니다. 함께 쓰는 말을 줍니다 — 모든 약속에 색깔과 가치가 붙어 있습니다. 가치를 먼저 세웁니다 — 색깔마다 의미가 먼저 오고, 활동이 약속 옆에 놓입니다. 학교생활 일곱 영역을 고르게 챙깁니다. 그리고 해마다 다시 쓰기 쉽습니다.',
-      'Looking back, here is what I think the rainbow frame does. It gives us a shared language — every rule comes with a color and a value. It puts values first: each color starts with a meaning, and activities stand right next to rules. It keeps seven areas of school life in balance. And it is easy to renew from one year to the next.'),
+      '돌아보면 무지개 틀은 네 가지 일을 합니다. 함께 쓰는 말을 줍니다 — 모든 약속에 색깔과 가치가 붙어 있습니다. 가치를 먼저 세웁니다 — 색깔마다 「하지 마라」보다 「왜」가 먼저 오고, 지킬 약속만이 아니라 함께하는 활동도 같은 색 안에 들어 있습니다. 학교생활 일곱 영역을 고르게 챙깁니다. 그리고 해마다 다시 쓰기 쉽습니다.',
+      'Looking back, here is what I think the rainbow frame does. It gives us a shared language — every rule comes with a color and a value. It puts values first: each color starts with “why,” not “don’t,” and it holds not only rules to keep but also things we do together. It keeps seven areas of school life in balance. And it is easy to renew from one year to the next.'),
   },
 
   /* 24 ────────────────────────────── 여러분의 교실로 */

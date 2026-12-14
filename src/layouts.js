@@ -313,10 +313,12 @@ const LAYOUTS = {
     });
     return [
       head(sl, ctx),
+      // 흐름(3월 가이드라인 → 돌아보기 → 모난 모습 → 황금률)은 사진 칸까지 가로질러 한 줄로
+      h('div', { class: 'gd-flow' }, flow),
       h('div', { class: 'gd' },
-        photoSlot(sl.photo, ctx, 'gd-photo'),
+        // 왼쪽 사진 칸 — 위: 3월 학급 가이드라인, 아래: 10월 훈화 자료
+        h('div', { class: 'gd-photos' }, (sl.photos || [sl.photo]).map((ph, i) => photoSlot(ph, ctx, `gd-photo gd-photo-${i}`))),
         h('div', { class: 'gd-main' },
-          h('div', { class: 'gd-flow' }, flow),
           h('div', { class: 'gd-head' }, L(sl.rulesHead, lang)),
           h('ul', { class: 'gd-rules' }, sl.rules.map((r, i) => h('li', {
             class: `gd-rule pop${r.key ? ' key' : ''}`, style: { animationDelay: `${200 + i * 80}ms` },
