@@ -391,17 +391,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .zoom { position: absolute; inset: -8px 0 -44px 0; z-index: 10; background: rgba(17,19,26,.9); overflow: auto; display: flex; justify-content: center; padding: 24px; cursor: zoom-out; }
 .zoom img { width: 860px; height: auto; align-self: flex-start; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
 
-/* ═════════════════════════ 21 대표 실천 ═════════════════════════ */
-/* 3칸씩 늘어놓고, 마지막 줄이 덜 차면 가운데로 모은다 */
-.grid3 { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; flex: 1; align-content: center; }
-.grid3 > * { flex: 0 0 calc((100% - 28px) / 3); }
-.pcard { position: relative; display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; background: var(--card); border: 2px solid var(--c-t); border-left: 8px solid var(--c); border-radius: 18px; padding: 16px 18px; min-height: 124px; }
-.p-icon { font-size: 40px; line-height: 1; }
-.pcard h3 { font-size: 22px; font-weight: 850; line-height: 1.25; padding-right: 54px; }
-.pcard p { font-size: 18px; color: var(--sub); margin-top: 4px; }
-.p-tag { position: absolute; right: 10px; top: 10px; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
-
-/* ═════════════════════════ 22 학생들이 고른 한 단어 ═════════════════════════ */
+/* ═════════════════════════ 21 학생들이 고른 한 단어 ═════════════════════════ */
 .vc { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 270px; gap: 22px; }
 .vc-main { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 .vc-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -416,7 +406,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .vc-photo { flex: 1; }
 .vc-punch { font-size: 21px; font-weight: 750; text-align: center; }
 
-/* ═════════════════════════ 23 돌아보며 ═════════════════════════ */
+/* ═════════════════════════ 22 돌아보며 ═════════════════════════ */
 .grid2.tight .card { padding: 22px 26px; }
 .grid2.tight .card h3 { font-size: 27px; }
 .grid2.tight .card p { font-size: 21.5px; }
@@ -424,7 +414,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .voices { margin-top: auto; display: flex; gap: 14px; }
 .voices blockquote { margin: 0; flex: 1; background: #fffaf0; border-left: 6px solid var(--orange); border-radius: 12px; padding: 12px 16px; font-size: 19px; }
 
-/* ═════════════════════════ 24 옮기려면 ═════════════════════════ */
+/* ═════════════════════════ 23 옮기려면 ═════════════════════════ */
 .adapt { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; align-items: center; }
 .steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 .steps li { display: flex; gap: 18px; align-items: flex-start; }
@@ -444,7 +434,7 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .qcard.open .q-back { display: flex; }
 .quiz-hint { font-size: 16px; color: var(--violet-d); font-weight: 700; margin-top: 12px; text-align: center; }
 
-/* ═════════════════════════ 25 감사합니다 ═════════════════════════ */
+/* ═════════════════════════ 24 감사합니다 ═════════════════════════ */
 .l-thanks { background: radial-gradient(ellipse at 50% 120%, #fff1d6 0%, var(--paper) 62%); }
 .thanks-arc { position: absolute; left: 50%; bottom: -300px; transform: translateX(-50%); }
 .thanks { position: absolute; left: 0; right: 0; top: 70px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }

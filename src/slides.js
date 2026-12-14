@@ -360,7 +360,7 @@ export const SLIDES = [
       'Even without a goal or a dream right now, every experience you have now will, surprisingly, help you later.'),
     notes: t(
       '빨강은 나눔과 진로입니다.\n모두가 반에서 역할을 하나씩 맡습니다. 1인 1역입니다. 학생이 직접 기획한 봉사 활동도 있습니다.\n✂ 친구끼리 가르치고 배우는 또래 멘토링도 있습니다.\n가장 중요하게 꼽은 것은 진로입니다. 한국의 고등학생은 1학기 안에 다음 학년 과목을 골라야 합니다. 그래서 자신의 적성과 흥미를 알아 가도록 이끕니다.\n【아래 인용】 그리고 이렇게 말해 줍니다. 꿈이 아직 없어도, 지금 하는 모든 경험이 나중에 다 도움이 된다고요.',
-      'Red is sharing and career. In the first two weeks, every student takes on one role in the class — one person, one role. Students can also plan their own volunteer projects. The most important item here, with three hearts, is career: in the first semester, students must choose next year’s elective subjects, so I encourage them to explore their aptitudes and interests. My favorite sentence in this section is this one: “Even without a dream right now, every experience you have now will help you later.”'),
+      'Red is sharing and career. In the first two weeks, every student takes on one role in the class — one person, one role. Students can also plan their own volunteer projects. The item I marked most important here is career: in the first semester, students must choose next year’s elective subjects, so I encourage them to explore their aptitudes and interests. My favorite sentence in this section is this one: “Even without a dream right now, every experience you have now will help you later.”'),
   }),
 
   /* 14 ────────────────────────────── 주황 */
@@ -388,8 +388,8 @@ export const SLIDES = [
         caption: t('「이런 반이면 좋겠다!」', '“The class we wish for!”') },
     ],
     notes: t(
-      '주황은 만남과 대화입니다.\n학생과 학부모를 상담하며 서로를 알아 갑니다. 「점심 데이트」도 있습니다. 담임과 학생이 점심을 함께 먹는 시간입니다.\n가장 중요하게 꼽은 것은 배려하는 말입니다. 장난이라도, 상대는 상처받을 수 있기 때문입니다.\n✂ 말을 바꾸어 보는 연습도 합니다. 「내가 할 수 있는 건 아무것도 없어.」 대신, 「나는 다른 방법도 생각해 볼 수 있어.」\n【오른쪽 사진 둘】 이 가이드라인은 3월에 학생들이 직접 만들었습니다. 포스트잇에 가장 많이 나온 말은 「화목」과 「친한」이었습니다. 그 바람을 할 말과 할 일로 나누었습니다. 「고마워」, 「사과」, 「용서」. 그리고 「상처 주는 말은 하지 않기」.\n(쉼) 학생들이 정한 약속이라서, 1년 내내 힘이 있었습니다.',
-      'Orange is about encounters and dialogue. I counsel students and parents, and I have what I call a “lunch date” — I eat lunch with my students during the semester. The three-heart item here is considerate language: use positive words instead of slang, and never take jokes lightly, even between friends, because a small joke can hurt someone, whatever you meant. I also ask students to reframe negative self-talk. Instead of “There’s nothing I can do,” try “I can think of another way.” The photos on the right are our class guidelines, made together with my students in March. On sticky notes, they wrote the kind of class they wished for — the words that came up most were “harmonious” and “close to each other.” Then we turned that wish into two lists: things to say — “thank you,” “sorry,” “I forgive you,” and no swearing, no hurtful words — and things to do. These were not my rules. They were promises the students made, and that is why they held up all year.'),
+      '주황은 만남과 대화입니다.\n학생·학부모와 상담하고, 점심 시간에 학생들이 밥을 먹고 오면 「점심 데이트」라는 이름으로 학생들과 돌아가며 시간을 보냅니다.\n가장 중요하게 꼽은 것은 배려하는 말입니다. 장난이라도, 상대는 상처받을 수 있기 때문입니다.\n✂ 말을 바꾸어 보는 연습도 합니다. 「내가 할 수 있는 건 아무것도 없어.」 대신, 「나는 다른 방법도 생각해 볼 수 있어.」\n【오른쪽 사진 둘】 이 가이드라인은 3월에 학생들이 직접 만들었습니다. 포스트잇에 가장 많이 나온 말은 「화목」과 「친한」이었습니다. 그 바람을 할 말과 할 일로 나누었습니다. 「고마워」, 「사과」, 「용서」. 그리고 「상처 주는 말은 하지 않기」.\n(쉼) 학생들이 정한 약속이라서, 1년 내내 힘이 있었습니다.',
+      'Orange is about encounters and dialogue. I counsel students and parents. And at lunchtime, when students come back from eating, I spend time with them, taking turns — we call it a “lunch date.” The item I marked most important here is considerate language: use positive words instead of slang, and never take jokes lightly, even between friends, because a small joke can hurt someone, whatever you meant. I also ask students to reframe negative self-talk. Instead of “There’s nothing I can do,” try “I can think of another way.” The photos on the right are our class guidelines, made together with my students in March. On sticky notes, they wrote the kind of class they wished for — the words that came up most were “harmonious” and “close to each other.” Then we turned that wish into two lists: things to say — “thank you,” “sorry,” “I forgive you,” and no swearing, no hurtful words — and things to do. These were not my rules. They were promises the students made, and that is why they held up all year.'),
   }),
 
   /* 15 ────────────────────────────── 노랑 */
@@ -415,7 +415,7 @@ export const SLIDES = [
     },
     notes: t(
       '노랑은 인성과 내면의 평화입니다.\n가장 중요하게 꼽은 것은 인사입니다. 「안녕하세요」, 「감사합니다」, 「안녕히 계세요」. 이 세 마디면 절반은 성공입니다.\n【왼쪽 아래 메시지 예시】 선생님께 메시지를 보내는 법도 가르칩니다. 인사, 이름, 그리고 용건. 받는 사람을 존중하는 연습입니다.\n✂ 노랑에는 경청과 책임감도 있습니다. 친구의 발표를 잘 듣고, 궁금하면 꼭 묻습니다. 맡은 역할은 책임 있게 해냅니다.',
-      'Yellow is character, the inner self and peace. Greetings get three hearts: just saying “hello,” “thank you” and “goodbye” well is half of success. I even teach students how to message a teacher: first a greeting, then who you are — your class, number and name — and then your request, all in one message. Yellow also covers listening, responsibility and initiative. I tell students that the School Life Record is written from what teachers have seen, so the time to show who you are is now, not after the semester ends.'),
+      'Yellow is character, the inner self and peace. The most important item is greetings: just saying “hello,” “thank you” and “goodbye” well is half of success. I even teach students how to message a teacher: first a greeting, then who you are — your class, number and name — and then your request, all in one message. Yellow also covers listening, responsibility and initiative. I tell students that the School Life Record is written from what teachers have seen, so the time to show who you are is now, not after the semester ends.'),
   }),
 
   /* 16 ────────────────────────────── 초록 */
@@ -460,8 +460,8 @@ export const SLIDES = [
     ],
     quote: t('쓰레기에 내 이름이 적혀 있다는 생각으로 분리배출하기', 'Recycle as if your own name were written on the trash.'),
     notes: t(
-      '파랑은 생활 습관과, 함께 쓰는 공간입니다. 대부분 꼭 지킬 약속입니다. 교복, 등교 시간, 출결, 분리배출.\n✂ 늦었을 때의 약속도 있습니다. 먼저 수업에 들어가고, 다음 쉬는 시간에 담임에게 얼굴을 보입니다.\n【아래 인용】 제가 가장 좋아하는 문장이 여기 있습니다. (쉼) 「쓰레기에 내 이름이 적혀 있다는 생각으로 분리배출하기.」\n청소는 「다 같이 집에 가는 우리 반」입니다. 청소 시간에는 청소 대장이 담임만큼의 권한을 가집니다.',
-      'Blue is beauty and harmony — daily habits and the space we share. Almost everything here has three stars, because these are the rules we must keep: dress code, arriving on time, attendance and recycling. My favorite line in the whole plan is here: “Recycle as if your own name were written on the trash.” For cleaning, our motto in 2024 was “Our class goes home together,” and during cleaning time the cleaning captain has the same authority as the homeroom teacher.'),
+      '파랑은 생활 습관과, 함께 쓰는 공간입니다. 대부분 꼭 지킬 약속입니다. 교복, 등교 시간, 출결, 분리배출.\n✂ 늦었을 때의 약속도 있습니다. 먼저 수업에 들어가고, 다음 쉬는 시간에 담임에게 얼굴을 보입니다.\n【아래 인용】 제가 가장 좋아하는 문장이 여기 있습니다. (쉼) 「쓰레기에 내 이름이 적혀 있다는 생각으로 분리배출하기.」',
+      'Blue is beauty and harmony — daily habits and the space we share. Almost everything here has three stars, because these are the rules we must keep: dress code, arriving on time, attendance and recycling. My favorite line in the whole plan is here: “Recycle as if your own name were written on the trash.”'),
   }),
 
   /* 18 ────────────────────────────── 남색 */
@@ -481,8 +481,8 @@ export const SLIDES = [
     quote: t('중학교 때 성적이 어떠했건, 「새로 시작한다」는 마음으로 하루하루를 소중하게.',
       'Whatever your middle-school grades were, start anew — and treat each day as precious.'),
     notes: t(
-      '남색은 학업과 탐구입니다. 공부는 이 한 빛깔입니다.\n【아래 인용】 1학년에게 저는 이렇게 썼습니다. 「중학교 때 성적이 어떠했건, 새로 시작한다는 마음으로.」\n기본은 단순합니다. 종이 치면 자리에 앉고, 필기구를 챙깁니다. 방과 후에는 스스로 계획을 세워 공부하는 반이 있습니다.\n✂ 학급책방도 있습니다. 이름의 숫자는 반 번호입니다. 1학년 7반일 때는 「학급책방 107」이었습니다.\n그리고 한 사람씩 앞에 서서 말하는 3분 스피치와, 모둠으로 탐구하는 프로젝트를 합니다.',
-      'Indigo is learning and inquiry. For my first-year students, I wrote: “Whatever your middle-school grades were, start anew.” The basics are simple — be seated when the bell rings, and always bring a pen. We also have a self-directed study hall after school, and a class bookshop: in 2024 it was “Bookshop 107” for Class 1-7, and now it is “Bookshop 202.” Students also give a three-minute speech, and work in groups on a collective-intelligence project.'),
+      '남색은 학업과 탐구입니다. 공부는 이 한 빛깔입니다.\n【아래 인용】 1학년에게 저는 이렇게 썼습니다. 「중학교 때 성적이 어떠했건, 새로 시작한다는 마음으로.」\n기본은 단순합니다. 종이 치면 자리에 앉고, 필기구를 챙깁니다. 방과 후에는 스스로 계획을 세워 공부하는 반이 있습니다.\n✂ 학급책방 활동도 있습니다. 학생들이 자신이 읽은 책 중에 좋았던 책을 소개하거나 후속 탐구로 이어가는 활동입니다.\n그리고 한 사람씩 앞에 서서 말하는 3분 스피치와, 모둠으로 탐구하는 프로젝트를 합니다.',
+      'Indigo is learning and inquiry. For my first-year students, I wrote: “Whatever your middle-school grades were, start anew.” The basics are simple — be seated when the bell rings, and always bring a pen. We also have a self-directed study hall after school, and a class bookshop activity, where students introduce a book they enjoyed or carry it on into further inquiry. Students also give a three-minute speech, and work in groups on a collective-intelligence project.'),
   }),
 
   /* 19 ────────────────────────────── 보라 */
@@ -524,31 +524,11 @@ export const SLIDES = [
     foot: t('3월 학급 오리엔테이션 자료로 썼습니다. 개인 연락처는 비운 판입니다.', 'Used as our March orientation material. Personal phone numbers are left blank.'),
     zoom: t('그림을 누르면 크게 봅니다', 'Click the page to enlarge'),
     notes: t(
-      '【그림을 눌러 크게】 이것이 3월 첫 주에 실제로 나눠 준 자료입니다. 맨 위에 반 이름, 그 아래에 방침 세 가지, 그리고 색깔 표가 있습니다. 표의 하트는 함께하는 활동, 별은 함께 지킬 약속입니다.\n학생들은 학교에 온 첫 주에, 무지개를 만났습니다.',
-      'This is the real handout — page one of four from my 2024 plan. You can see the wordplay title at the top, the three principles, and then the table: color, meaning and practices. Notice the hearts and stars. This was our orientation material in March, so students met the rainbow in their very first week of school.'),
+      '【그림을 눌러 크게】 이것이 3월 첫 주에 실제로 나눠 준 자료입니다. 맨 위에 제목, 그 아래 세 가지 방침, 그리고 색깔·의미·실천 과제 표가 있습니다.\n학생들은 학교에 온 첫 주에, 무지개를 만났습니다.',
+      'This is the real handout — page one of four from my 2024 plan. You can see the title at the top, then the three principles, and then the table: color, meaning and practices. This was our orientation material in March, so students met the rainbow in their very first week of school.'),
   },
 
-  /* 21 ────────────────────────────── 대표 실천 */
-  {
-    id: 'practices', layout: 'practices', section: SEC.practice,
-    title: t('무지개 속 대표 실천', 'Signature practices inside the rainbow'),
-    cards: [
-      { color: 'orange', icon: '🍱', head: t('점심 데이트', 'Lunch date'), body: t('점심시간에 담임과 함께', 'Lunch with the homeroom teacher') },
-      { color: 'red', icon: '🧩', head: t('1인 1역', 'One person, one role'), body: t('모두에게 반의 역할 하나', 'A class role for everyone') },
-      { color: 'indigo', icon: '🎤', head: t('3분 스피치', 'Three-minute speech'), body: t('한 사람씩 앞에 서서', 'Everyone takes the floor') },
-      { color: 'indigo', icon: '🧠', head: t('집단지성 프로젝트', 'Collective-intelligence project'), body: t('모둠 탐구와 발표', 'Group inquiry and presentation') },
-      { color: 'indigo', icon: '📚', head: t('학급책방', 'Class bookshop'), body: t('107 → 202', '107 → 202') },
-      { color: 'violet', icon: '💜', head: t('단톡방 하트 규칙', 'The group-chat heart rule'), body: t('답장 대신 하트', 'A heart, not a reply') },
-      { color: 'violet', icon: '📱', head: t('휴대폰 가방', 'The phone bag'), body: t('아침에 끄고, 넣고', 'Switched off and bagged each morning') },
-      { color: 'blue', icon: '🧹', head: t('청소 대장', 'The cleaning captain'), body: t('청소 시간엔 담임만큼', 'A teacher’s authority at cleaning time') },
-    ],
-    foot: t('하나하나는 특별하지 않습니다. 무지개는 저마다에 ==자리와 까닭==을 줍니다.', 'None of these is unusual on its own. The rainbow gives each one a ==place and a reason==.'),
-    notes: t(
-      '【화면을 잠시 보여 주며】 대표 실천을 모아 보면 이렇습니다. 점심 데이트, 1인 1역, 3분 스피치, 단톡방 하트, 청소 대장.\n(쉼) 하나하나는 특별하지 않습니다. 무지개는 이 실천들에게, 자리와 까닭을 줍니다.',
-      'Here are some signature practices, each with its color: lunch dates, one role for everyone, three-minute speeches, collective-intelligence projects, our class bookshop, the heart rule in the group chat, the phone bag, and the cleaning captain. None of these is unusual on its own. What the rainbow does is give each one a place — and a reason.'),
-  },
-
-  /* 22 ────────────────────────────── 학생들이 고른 한 단어 */
+  /* 21 ────────────────────────────── 학생들이 고른 한 단어 */
   // 근거: 2024 1학년 7반 학급 문집 4쪽 「우리반을 한 단어로 표현하자면?」(학생 답 33칸, 학생 글 그대로).
   //  ⚠ 문집의 「사랑」 칸은 학생 실명이 들어 있어 싣지 않는다. 사진을 넣을 때도 그 칸은 가린다.
   //  거친 말(또라이)과 뜻이 헷갈리는 답(공허함 등)은 칩에서 뺐다 — 노트의 「서른 개 남짓」 에는 들어 있다.
@@ -598,7 +578,7 @@ export const SLIDES = [
       'At the end of the year, my students formed an editorial committee and made a class anthology of more than 180 pages. Its first section asked: “Describe our class in one word.” Out of about thirty answers, only two students wrote “rainbow.” One wrote that friends, each with a color of their own, laughing together, made our class as beautiful as a rainbow. But many answers that never used the word say the same thing. Bibimbap — the Korean mixed-rice dish: different personalities, mixed well. Orchestra: everyone plays their part. Coexistence: all different, yet living together. Water: however often we split apart, we flow back together. Of course, there were honest ones, too — “total chaos,” “a mystery,” and my favorite, a scrambled word that means “not quite a rainbow.” I loved those as well. They tell me the rainbow was not a slogan my students memorized; it became an idea they could say again in their own words. And on the last day of school, they brought me a cake — with rainbows drawn on it.'),
   },
 
-  /* 23 ────────────────────────────── 돌아보며 */
+  /* 22 ────────────────────────────── 돌아보며 */
   {
     id: 'reflection', layout: 'reflection', section: SEC.wrap,
     title: t('무지개 틀이 하는 일', 'What the rainbow frame does'),
@@ -617,7 +597,7 @@ export const SLIDES = [
       'Looking back, here is what I think the rainbow frame does. It gives us a shared language — every rule comes with a color and a value. It puts values first: each color starts with “why,” not “don’t,” and it holds not only rules to keep but also things we do together. It keeps seven areas of school life in balance. And it is easy to renew from one year to the next.'),
   },
 
-  /* 24 ────────────────────────────── 여러분의 교실로 */
+  /* 23 ────────────────────────────── 여러분의 교실로 */
   {
     id: 'adapt', layout: 'adapt', section: SEC.wrap,
     title: t('여러분의 교실로 옮기려면', 'Bringing it to your classroom'),
@@ -646,7 +626,7 @@ export const SLIDES = [
       'If you would like to try this in your own classroom, there are three steps. First, choose your values — it doesn’t have to be seven. Second, sort your rules under those values, so every rule has a reason, and put shared activities next to the rules. Third, give it a name your students will remember. Shall we try a quick quiz? Arriving by 8:50 — which color? … Blue: daily habits. And a lunch date? Orange: encounters and dialogue.'),
   },
 
-  /* 25 ────────────────────────────── 감사합니다 */
+  /* 24 ────────────────────────────── 감사합니다 */
   {
     id: 'thanks', layout: 'thanks',
     big: '謝謝大家',

@@ -405,21 +405,6 @@ const LAYOUTS = {
     ];
   },
 
-  /* 대표 실천 */
-  practices(sl, ctx) {
-    const { lang } = ctx;
-    return [
-      head(sl, ctx),
-      h('div', { class: 'grid3' }, sl.cards.map((c, i) => h('div', { class: `pcard c-${c.color} pop`, style: { animationDelay: `${i * 60}ms` } },
-        h('span', { class: 'p-icon' }, c.icon),
-        h('div', null,
-          h('h3', null, L(c.head, lang)),
-          h('p', null, L(c.body, lang))),
-        h('span', { class: `p-tag sw-${c.color}` }, L(colorOf(c.color).name, lang))))),
-      h('p', { class: 'note-line center' }, rich(L(sl.foot, lang))),
-    ];
-  },
-
   /* 학생들이 고른 한 단어 — 문집 「우리 반을 한 단어로 표현하자면?」 */
   voices(sl, ctx) {
     const { lang } = ctx;
