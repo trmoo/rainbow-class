@@ -296,7 +296,7 @@ const LAYOUTS = {
       flow.push(c);
     });
     return [
-      head(sl, ctx, h('div', { class: 'badge' }, '✓ ', L(sl.badge, lang))),
+      head(sl, ctx, sl.badge ? h('div', { class: 'badge' }, '✓ ', L(sl.badge, lang)) : null),
       h('p', { class: 'lead' }, rich(L(sl.lead, lang))),
       h('ol', { class: 'principles' }, flow),
       h('p', { class: 'note-line center' }, L(sl.foot, lang)),

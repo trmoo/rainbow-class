@@ -76,6 +76,7 @@ export const SLIDES = [
   /* 2 ─────────────────────────────── 제가 근무하는 학교 */
   // 근거: 26_wawoo_comedu/ 의 2026 AI 중점학교 운영계획서 · 2025 결과보고서 · 2026 성과집 (2026-12-14 사용자 지시 — 아주 짧게)
   //  ⚠ 무지개 학급은 이전 학교에서 2024년에 시작했다 — 이전 학교 이름은 싣지 않는다
+  //  ⚠ 「AI·정보교육 중심학교」(2024·2025)와 「AI 중점학교」(2026)는 이름만 다른 교육부 AI 교육 국가 사업이다(2026-12-14 사용자 설명)
   {
     id: 'school', layout: 'school', section: SEC.me,
     title: t('제가 근무하는 학교', 'Where I teach'),
@@ -84,15 +85,15 @@ export const SLIDES = [
     me: t('정보 교사 · 담임 교사', 'Informatics teacher · homeroom teacher'),
     facts: [
       { icon: '🏫', head: t('2023년 개교 · 학생 1,203명', 'Opened in 2023 · 1,203 students'), sub: t('36학급 (2026년)', '36 classes (2026)') },
-      { icon: '🤖', head: t('AI 중점학교', 'An AI-focused school'), sub: t('2024 구축교 → 2025 거점교 → 2026 중점학교', '2024 build-up → 2025 hub → 2026 AI-focused') },
+      { icon: '🤖', head: t('AI 중점학교', 'An AI-focused school'), sub: t('교육부 AI 교육 사업 · 2024년부터', 'Ministry of Education AI program, since 2024') },
       { icon: '📊', head: t('1학년 모두 정보 · 데이터 과학', 'Every first-year: Informatics & Data Science'), sub: t('학교가 정한 필수 과목', 'required by the school') },
       { icon: '💻', head: t('1인 1 크롬북', 'A Chromebook for every student'), sub: t('컴퓨터실 3곳', 'three computer labs') },
     ],
     note: t('기술계 학교가 아니라 대학 진학을 준비하는 **일반 고등학교**이고, 그 안에서 AI · 정보 교육에 힘을 쏟고 있습니다.',
       'Not a vocational school — an **academic high school** where students prepare for university, with a strong focus on AI and informatics.'),
     notes: t(
-      '먼저 제 학교를 짧게 소개하겠습니다.\n【왼쪽 이름표】 와우고등학교는 경기도 화성시에 있는 공립 고등학교입니다. 2023년에 문을 연 새 학교입니다. 36학급에, 학생은 1,200명쯤입니다.\n【아래 한 줄】 직업계 학교가 아니라, 대학 진학을 준비하는 일반 고등학교입니다. 그러면서 AI와 정보 교육에 힘을 쏟아, 2026년에 AI 중점학교가 되었습니다. 1학년은 모두 정보와 데이터 과학을 배우고, 학생마다 크롬북이 한 대씩 있습니다.\n무지개 학급은 이전 학교에서 2024년에 시작했고, 지금 이 학교에서 이어 가고 있습니다.',
-      'First, let me briefly introduce my school. Wawoo High School is a public general high school in Hwaseong, in Gyeonggi Province, south of Seoul. It is a new school — it opened in 2023 — and in 2026 it had 36 classes and 1,203 students. It is not a vocational school; it is an academic high school where students prepare for university. At the same time, it puts a strong focus on AI and informatics. In 2024 and 2025 it ran Gyeonggi’s AI and informatics education program, and in 2026 it became an AI-focused school. Every first-year student takes Informatics and Data Science, and every student has their own Chromebook. I teach informatics here and serve as a homeroom teacher. The rainbow class I will talk about today began at my previous school in 2024, and I am continuing it here.'),
+      '먼저 제 학교를 짧게 소개하겠습니다.\n【왼쪽 이름표】 와우고등학교는 경기도 화성시에 있는 공립 고등학교입니다. 2023년에 문을 연 새 학교입니다. 36학급에, 학생은 1,200명쯤입니다.\n【아래 한 줄】 직업계 학교가 아니라, 대학 진학을 준비하는 일반 고등학교입니다. 그러면서 2024년부터 교육부의 AI 교육 국가 사업에 참여하고 있습니다. 「AI·정보교육 중심학교」에서 「AI 중점학교」로 이름만 바뀌었을 뿐, 둘 다 AI 교육을 강조하는 교육부 사업입니다. 1학년은 모두 정보와 데이터 과학을 배우고, 학생마다 크롬북이 한 대씩 있습니다.\n무지개 학급은 이전 학교에서 2024년에 시작했고, 지금 이 학교에서 이어 가고 있습니다.',
+      'First, let me briefly introduce my school. Wawoo High School is a public general high school in Hwaseong, in Gyeonggi Province, south of Seoul. It is a new school — it opened in 2023 — and in 2026 it had 36 classes and 1,203 students. It is not a vocational school; it is an academic high school where students prepare for university. At the same time, it puts a strong focus on AI and informatics. Since 2024 it has been part of the Ministry of Education’s national AI education program. Until 2025 it was called an “AI and informatics education hub school,” and from 2026 an “AI-focused school” — only the name changed; both put AI education first. Every first-year student takes Informatics and Data Science, and every student has their own Chromebook. I teach informatics here and serve as a homeroom teacher. The rainbow class I will talk about today began at my previous school in 2024, and I am continuing it here.'),
   },
 
   /* 3 ─────────────────────────────── 여는 질문 */
@@ -261,7 +262,6 @@ export const SLIDES = [
   {
     id: 'principles', layout: 'principles', section: SEC.idea,
     title: t('학급 운영 방침 세 가지', 'Three guiding principles'),
-    badge: t('2021년부터 한 글자도 바꾸지 않았습니다', 'Unchanged, word for word, since 2021'),
     lead: t('**나**에게서 출발해 **상대**에게, 그리고 **세상**으로 — 마음이 넓어지는 차례입니다.',
       'From **me**, to **the person next to me**, to **the world** — a circle that keeps widening.'),
     // 나 → 상대(역지사지) → 세상(홍익인간): 2026-11-11 선생님이 알려 준 세 방침의 짜임.
@@ -279,8 +279,8 @@ export const SLIDES = [
     ],
     foot: t('무지개는 이 세 문장을 날마다의 생활로 옮기는 방법입니다.', 'The rainbow is how these three sentences become everyday life.'),
     notes: t(
-      '색깔들 뒤에는 세 가지 방침이 있습니다. 2021년부터 한 글자도 바꾸지 않았습니다.\n나에게서 상대로, 그리고 세상으로. 마음이 넓어지는 차례입니다.\n【왼쪽 카드】 첫째, 나. 「나에게 주어진 삶을 충실하게 살자.」\n【가운데 카드】 둘째, 상대. 「역지사지의 마음으로 친구를 배려하고 사랑하자.」 易地思之는 처지를 바꾸어 생각한다는 뜻입니다.\n【오른쪽 카드】 셋째, 세상. 「세상을 바라보는 눈을 넓히자.」 그 끝에는 弘益人間이 있습니다. 널리 사람을 이롭게 한다는 뜻입니다. 한국의 교육기본법이 밝힌, 교육의 이념입니다.\n(쉼) 나를 소중히 여기고, 친구를 거쳐, 세상으로. 저는 이것이 생명을 귀하게 여기는 마음이 자라는 차례라고 생각합니다. 무지개는 이 세 문장을, 날마다의 생활로 옮기는 방법입니다.',
-      'Behind the colors there are three principles, and they have not changed by a single word since 2021. They are ordered like a circle that keeps widening: from me, to the person next to me, to the world. The first is about me: live the life given to you faithfully. The second is about others: put yourself in their shoes, and care for and love your friends. In Korean we say yeok-ji-sa-ji — you can read it in Chinese characters, 易地思之: think from the other person’s place. The third is about the world: broaden the way you see it. At the end of that road stands Hongik Ingan, 弘益人間 — to live for the benefit of all people. It is the founding ideal of Korea, and our education law names it as the aim of education. The rainbow is how I turn these three sentences into everyday life.'),
+      '색깔들 뒤에는 세 가지 방침이 있습니다.\n나에게서 상대로, 그리고 세상으로. 마음이 넓어지는 차례입니다.\n【왼쪽 카드】 첫째, 나. 「나에게 주어진 삶을 충실하게 살자.」\n【가운데 카드】 둘째, 상대. 「역지사지의 마음으로 친구를 배려하고 사랑하자.」 易地思之는 처지를 바꾸어 생각한다는 뜻입니다.\n【오른쪽 카드】 셋째, 세상. 「세상을 바라보는 눈을 넓히자.」 그 끝에는 弘益人間이 있습니다. 널리 사람을 이롭게 한다는 뜻입니다. 한국의 교육기본법이 밝힌, 교육의 이념입니다.\n(쉼) 나를 소중히 여기고, 친구를 거쳐, 세상으로. 저는 이것이 생명을 귀하게 여기는 마음이 자라는 차례라고 생각합니다. 무지개는 이 세 문장을, 날마다의 생활로 옮기는 방법입니다.',
+      'Behind the colors there are three principles. They are ordered like a circle that keeps widening: from me, to the person next to me, to the world. The first is about me: live the life given to you faithfully. The second is about others: put yourself in their shoes, and care for and love your friends. In Korean we say yeok-ji-sa-ji — you can read it in Chinese characters, 易地思之: think from the other person’s place. The third is about the world: broaden the way you see it. At the end of that road stands Hongik Ingan, 弘益人間 — to live for the benefit of all people. It is the founding ideal of Korea, and our education law names it as the aim of education. The rainbow is how I turn these three sentences into everyday life.'),
   },
 
   /* 11 ────────────────────────────── 역지사지를 가르친 방법 — 황금률 */
