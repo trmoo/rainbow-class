@@ -47,6 +47,7 @@ export const MARKS = {
 
 /** 장 머리에 작게 붙는 묶음 이름 */
 const SEC = {
+  me:      t('소개', 'Introduction'),
   open:    t('여는 질문', 'An opening question'),
   why:     t('왜 무지개인가', 'Why a rainbow'),
   intro:   t('배경', 'Background'),
@@ -72,7 +73,29 @@ export const SLIDES = [
       'Hello everyone, and thank you for having me. My name is Enmoo Lee. I teach informatics — programming and AI — at a high school in Korea, and I am also a homeroom teacher. Today I would like to share one simple idea I use to run my homeroom class: the seven colors of a rainbow. Each color stands for one value that my students and I try to live by, all year long.'),
   },
 
-  /* 2 ─────────────────────────────── 여는 질문 */
+  /* 2 ─────────────────────────────── 제가 근무하는 학교 */
+  // 근거: 26_wawoo_comedu/ 의 2026 AI 중점학교 운영계획서 · 2025 결과보고서 · 2026 성과집 (2026-12-14 사용자 지시 — 아주 짧게)
+  //  ⚠ 무지개 학급은 이전 학교에서 2024년에 시작했다 — 이전 학교 이름은 싣지 않는다
+  {
+    id: 'school', layout: 'school', section: SEC.me,
+    title: t('제가 근무하는 학교', 'Where I teach'),
+    name: t('와우고등학교', 'Wawoo High School'),
+    where: t('경기도 화성시 · 공립 일반 고등학교', 'Hwaseong, Gyeonggi Province · a public general high school'),
+    me: t('정보 교사 · 담임 교사', 'Informatics teacher · homeroom teacher'),
+    facts: [
+      { icon: '🏫', head: t('2023년 개교 · 학생 1,203명', 'Opened in 2023 · 1,203 students'), sub: t('36학급 (2026년)', '36 classes (2026)') },
+      { icon: '🤖', head: t('AI 중점학교', 'An AI-focused school'), sub: t('2024 구축교 → 2025 거점교 → 2026 중점학교', '2024 build-up → 2025 hub → 2026 AI-focused') },
+      { icon: '📊', head: t('1학년 모두 정보 · 데이터 과학', 'Every first-year: Informatics & Data Science'), sub: t('학교가 정한 필수 과목', 'required by the school') },
+      { icon: '💻', head: t('1인 1 크롬북', 'A Chromebook for every student'), sub: t('컴퓨터실 3곳', 'three computer labs') },
+    ],
+    note: t('기술계 학교가 아니라 대학 진학을 준비하는 **일반 고등학교**이고, 그 안에서 AI · 정보 교육에 힘을 쏟고 있습니다.',
+      'Not a vocational school — an **academic high school** where students prepare for university, with a strong focus on AI and informatics.'),
+    notes: t(
+      '먼저 제가 근무하는 학교를 짧게 소개하겠습니다. 와우고등학교는 경기도 화성시에 있는 공립 일반 고등학교입니다. 2023년에 문을 연 새 학교이고, 2026년 기준으로 36학급, 학생 1,203명이 다닙니다. 기술계 학교가 아니라 대학 진학을 준비하는 일반 고등학교이지만, AI·정보 교육에 힘을 쏟고 있습니다. 2024년과 2025년에 AI·정보교육 중심학교로 운영했고, 2026년에는 AI 중점학교가 되었습니다. 1학년은 모두 정보와 데이터 과학을 필수로 배우고, 학생마다 크롬북이 한 대씩 있습니다. 저는 이 학교에서 정보를 가르치며 담임을 맡고 있습니다. 오늘 말씀드릴 무지개 학급은 이전 학교에서 2024년에 시작했고, 지금 이 학교에서 이어 가고 있습니다.',
+      'First, let me briefly introduce my school. Wawoo High School is a public general high school in Hwaseong, in Gyeonggi Province, south of Seoul. It is a new school — it opened in 2023 — and in 2026 it had 36 classes and 1,203 students. It is not a vocational school; it is an academic high school where students prepare for university. At the same time, it puts a strong focus on AI and informatics. In 2024 and 2025 it ran Gyeonggi’s AI and informatics education program, and in 2026 it became an AI-focused school. Every first-year student takes Informatics and Data Science, and every student has their own Chromebook. I teach informatics here and serve as a homeroom teacher. The rainbow class I will talk about today began at my previous school in 2024, and I am continuing it here.'),
+  },
+
+  /* 3 ─────────────────────────────── 여는 질문 */
   // 2026-12-14 선생님이 준 질문과 답(대화 · 관계 · 경청 · 친절)을 그대로 옮겼다
   {
     id: 'question', layout: 'question', section: SEC.open,
@@ -91,11 +114,11 @@ export const SLIDES = [
       { icon: '🌷', word: t('친절', 'Kindness'), color: 'blue' },
     ],
     notes: t(
-      '오늘 발표를 질문 하나로 시작하겠습니다. 우리는 AI와 기후 변화 같은 거대한 변화 속에서 길을 잃지 않을 수 있을까요? 학생들이 살아갈 세상은 우리가 자란 세상과 많이 다를 것입니다. 저는 변화가 클수록 오히려 더 중요해지는 것이 있다고 생각합니다. 서로 이야기를 나누고, 관계를 맺고, 귀 기울여 듣고, 친절하게 대하는 것입니다. 대화, 관계, 경청, 친절 — 이 가치들이 거대한 변화 속에서 우리가 길을 잃지 않게 해 준다고 믿습니다.',
-      'I would like to begin with a question. Amid great changes like AI and climate change, can we keep from losing our way? The world our students will live in will be very different from the one we grew up in. But I believe that the bigger the change, the more some things matter: talking with each other, building relationships, listening carefully, and being kind. Dialogue, relationships, listening and kindness — I believe these values are what keep us from losing our way.'),
+      '이제 질문 하나를 드리며 시작하겠습니다. 우리는 AI와 기후 변화 같은 거대한 변화 속에서 길을 잃지 않을 수 있을까요? 학생들이 살아갈 세상은 우리가 자란 세상과 많이 다를 것입니다. 저는 변화가 클수록 오히려 더 중요해지는 것이 있다고 생각합니다. 서로 이야기를 나누고, 관계를 맺고, 귀 기울여 듣고, 친절하게 대하는 것입니다. 대화, 관계, 경청, 친절 — 이 가치들이 거대한 변화 속에서 우리가 길을 잃지 않게 해 준다고 믿습니다.',
+      'Now, let me begin with a question. Amid great changes like AI and climate change, can we keep from losing our way? The world our students will live in will be very different from the one we grew up in. But I believe that the bigger the change, the more some things matter: talking with each other, building relationships, listening carefully, and being kind. Dialogue, relationships, listening and kindness — I believe these values are what keep us from losing our way.'),
   },
 
-  /* 3 ─────────────────────────────── 지식과 입시에서, 삶의 교육으로 */
+  /* 4 ─────────────────────────────── 지식과 입시에서, 삶의 교육으로 */
   {
     id: 'life', layout: 'life', section: SEC.why,
     title: t('지식과 입시에서, 삶의 교육으로', 'From knowledge and exams to an education for life'),
@@ -114,7 +137,7 @@ export const SLIDES = [
       'That is why I believe education needs to change, too. For a long time, our schools have revolved around knowledge and university entrance exams. But what students need is an education for life — one that helps each of them grow as a whole person. Life also asks for things schools rarely teach: labor law, which protects people at work; civil law, which covers contracts and the agreements of everyday life; and hobbies and leisure, the time we spend caring for ourselves. To be honest, I could not teach all of this concretely, in formal social terms. But I wanted these ideas to become the ground my students think from. So I thought: why not light up the many sides of life with the seven colors of a rainbow?'),
   },
 
-  /* 4 ─────────────────────────────── 담임은 성적만 보지 않습니다 */
+  /* 5 ─────────────────────────────── 담임은 성적만 보지 않습니다 */
   {
     id: 'whole', layout: 'whole', section: SEC.why,
     title: t('담임은 성적만 보지 않습니다', 'A homeroom teacher who sees more than grades'),
@@ -143,7 +166,7 @@ export const SLIDES = [
       'The rainbow has one more strength. Of the seven colors, studying is indigo — just one color. The other six are career and sharing, friendships and manners, feelings and character, hobbies and health, daily habits, and communication. So the rainbow plan sends students a clear signal: “My homeroom teacher cares not only about my grades and achievements, but also about how I feel, my manners, my friendships, my hobbies and my health.” And this frame works beyond school, too. Looking after every side of your life, color by color, can become a way of living that students keep for the rest of their lives.'),
   },
 
-  /* 5 ─────────────────────────────── 제가 맡아 온 반 */
+  /* 6 ─────────────────────────────── 제가 맡아 온 반 */
   {
     id: 'journey', layout: 'journey', section: SEC.intro,
     title: t('제가 맡아 온 반', 'My homeroom classes'),
@@ -160,7 +183,7 @@ export const SLIDES = [
       'Here are the classes I have planned for, based on the plans I still have on file. In 2021 and 2023 I had senior classes, and my plans were long numbered lists. In 2024, with a new first-year class, I rewrote the plan as a seven-color rainbow. This year, 2026, I am using the same rainbow again with second-year students. By the way, the first year of high school in Korea is grade ten — the same as 高一 in Taiwan.'),
   },
 
-  /* 6 ─────────────────────────────── 한국 고등학교의 담임 */
+  /* 7 ─────────────────────────────── 한국 고등학교의 담임 */
   {
     id: 'context', layout: 'context', section: SEC.intro,
     title: t('한국 고등학교의 담임', 'What a homeroom teacher does in Korea'),
@@ -182,7 +205,7 @@ export const SLIDES = [
       'For those less familiar with Korean schools: our school year begins in March, and one homeroom teacher looks after one class for the entire year. We open and close every day with a short class meeting, take care of attendance, and counsel students and parents. We also write the School Life Record, and in Korea this record matters a lot, because universities read it to judge a student’s academic, career and community competencies. That is why the class plan I hand out in the first week of March is so important. It is our first promise to each other.'),
   },
 
-  /* 7 ─────────────────────────────── 규칙은 그대로, 틀을 바꾸다 */
+  /* 8 ─────────────────────────────── 규칙은 그대로, 틀을 바꾸다 */
   {
     id: 'frame', layout: 'frame', section: SEC.idea,
     title: t('규칙은 그대로, 틀을 바꾸다', 'Same rules, a new frame'),
@@ -215,7 +238,7 @@ export const SLIDES = [
       'Let me show you what changed. On the left is part of my 2023 plan. It looks like an official document — counseling, school life, basic habits, study atmosphere — with rule after rule underneath. On the right is the 2024 rainbow. Interestingly, most of the rules were already there in 2023: the uniform, recycling, one role for each student, arriving by 8:50, the phone bag. What I changed was the frame. I asked myself three questions. Will students remember it? Can they see the reason behind each rule? And can it become a language we share?'),
   },
 
-  /* 8 ─────────────────────────────── 이름에 담은 말놀이 */
+  /* 9 ─────────────────────────────── 이름에 담은 말놀이 */
   {
     id: 'naming', layout: 'naming', section: SEC.idea,
     title: t('이름에 담은 말놀이', 'A name with wordplay'),
@@ -234,7 +257,7 @@ export const SLIDES = [
       'Every year I give my class a name with a little wordplay. In 2024 the name was mu-ji-gae, which means rainbow in Korean. Mu comes from my own name, Eun-mu. Ji comes from jiseong, intellect, and gae from gaeseong, individuality. So the full title reads, “With teacher Eun-mu, full of intellect and individuality,” and the highlighted sounds spell rainbow. In 2023 I did something similar: the number four is pronounced sa in Korean, so “4-rang” sounds like sarang — love — for Class 4.'),
   },
 
-  /* 9 ─────────────────────────────── 학급 운영 방침 — 나 → 상대 → 세상 */
+  /* 10 ────────────────────────────── 학급 운영 방침 — 나 → 상대 → 세상 */
   {
     id: 'principles', layout: 'principles', section: SEC.idea,
     title: t('학급 운영 방침 세 가지', 'Three guiding principles'),
@@ -260,7 +283,7 @@ export const SLIDES = [
       'Behind the colors there are three principles, and they have not changed by a single word since 2021. They are ordered like a circle that keeps widening: from me, to the person next to me, to the world. The first is about me: live the life given to you faithfully. The second is about others: put yourself in their shoes, and care for and love your friends. In Korean we say yeok-ji-sa-ji — you can read it in Chinese characters, 易地思之: think from the other person’s place. The third is about the world: broaden the way you see it. At the end of that road stands Hongik Ingan, 弘益人間 — to live for the benefit of all people. It is the founding ideal of Korea, and our education law names it as the aim of education. The rainbow is how I turn these three sentences into everyday life.'),
   },
 
-  /* 10 ────────────────────────────── 역지사지를 가르친 방법 — 황금률 */
+  /* 11 ────────────────────────────── 역지사지를 가르친 방법 — 황금률 */
   // 근거: 2024-10 조·종례 훈화 자료 「#같이 버려야 할 모난 모습」(작성 근거: 학급 설문 「내 마음의 받아쓰기」 24.10.11.)
   //  ⚠ 그 자료는 이슬람교 문장의 출처를 「코란」 이라 적었으나 실제로는 하디스(나와위 40선 13번)다 — 여기서는 하디스로 적는다.
   {
@@ -300,7 +323,7 @@ export const SLIDES = [
       'Here is how I taught yeok-ji-sa-ji. During the year I ask my class to fill in surveys several times. In October 2024, based on one called “Writing down my heart,” I made a short handout for our morning and closing meetings. Its title was “Rough edges we should let go of together”: words that ignore the moment — harsh words, or judging others carelessly; hogging the standing desk; and being too loud. Underneath, I added the Golden Rule. Many religions and philosophies say almost the same thing, and the version you know best is probably this one: 己所不欲，勿施於人 — what you do not wish for yourself, do not do to others. I wanted my students to see that thinking from another person’s place is not just a Korean virtue. It is one of humanity’s oldest promises — so it can be our class promise, too. At the bottom of the handout I wrote: “No one is perfect. Someone is already respecting, and making room for, my shortcomings.”'),
   },
 
-  /* 11 ────────────────────────────── 일곱 빛깔 한눈에 */
+  /* 12 ────────────────────────────── 일곱 빛깔 한눈에 */
   {
     id: 'overview', layout: 'overview', section: SEC.idea,
     title: t('일곱 빛깔, 일곱 가치', 'Seven colors, seven values'),
@@ -311,7 +334,7 @@ export const SLIDES = [
       'Here is the whole rainbow. Red is sharing and career. Orange is encounters and dialogue. Yellow is character, the inner self and peace. Green is play, health and safety. Blue is beauty and harmony — daily habits and our environment. Indigo is learning and inquiry. And violet is communication, self-government and IT. On each color, a small tag tells you whether an item is something we do together or a rule we keep together, and a filled tag means: this one matters most. Let me walk you through the colors, one by one.'),
   },
 
-  /* 12 ────────────────────────────── 빨강 */
+  /* 13 ────────────────────────────── 빨강 */
   color('red', {
     items: [
       { mark: '♥', icon: '🧩', head: t('1인 1역', 'One person, one role'),
@@ -331,7 +354,7 @@ export const SLIDES = [
       'Red is sharing and career. In the first two weeks, every student takes on one role in the class — one person, one role. Students can also plan their own volunteer projects. The most important item here, with three hearts, is career: in the first semester, students must choose next year’s elective subjects, so I encourage them to explore their aptitudes and interests. My favorite sentence in this section is this one: “Even without a dream right now, every experience you have now will help you later.”'),
   }),
 
-  /* 13 ────────────────────────────── 주황 */
+  /* 14 ────────────────────────────── 주황 */
   color('orange', {
     items: [
       { mark: '', icon: '🗣️', head: t('학생 · 학부모 상담', 'Counseling students & parents'),
@@ -360,7 +383,7 @@ export const SLIDES = [
       'Orange is about encounters and dialogue. I counsel students and parents, and I have what I call a “lunch date” — I eat lunch with my students during the semester. The three-heart item here is considerate language: use positive words instead of slang, and never take jokes lightly, even between friends, because a small joke can hurt someone, whatever you meant. I also ask students to reframe negative self-talk. Instead of “There’s nothing I can do,” try “I can think of another way.” The photos on the right are our class guidelines, made together with my students in March. On sticky notes, they wrote the kind of class they wished for — the words that came up most were “harmonious” and “close to each other.” Then we turned that wish into two lists: things to say — “thank you,” “sorry,” “I forgive you,” and no swearing, no hurtful words — and things to do. These were not my rules. They were promises the students made, and that is why they held up all year.'),
   }),
 
-  /* 14 ────────────────────────────── 노랑 */
+  /* 15 ────────────────────────────── 노랑 */
   color('yellow', {
     items: [
       { mark: '♥♥♥', icon: '🙇', head: t('인사 예절', 'Greetings'),
@@ -386,7 +409,7 @@ export const SLIDES = [
       'Yellow is character, the inner self and peace. Greetings get three hearts: just saying “hello,” “thank you” and “goodbye” well is half of success. I even teach students how to message a teacher: first a greeting, then who you are — your class, number and name — and then your request, all in one message. Yellow also covers listening, responsibility and initiative. I tell students that the School Life Record is written from what teachers have seen, so the time to show who you are is now, not after the semester ends.'),
   }),
 
-  /* 15 ────────────────────────────── 초록 */
+  /* 16 ────────────────────────────── 초록 */
   color('green', {
     items: [
       { mark: '♥', icon: '🎉', head: t('학급 이벤트', 'Class events'),
@@ -410,7 +433,7 @@ export const SLIDES = [
       'Green is play, health and safety. Class events come from students’ own ideas at our class meetings, and we enjoy school events together. I always tell them: never skip meals, and be careful with sweets on an empty stomach. I ask students to watch their own physical and mental health, and to ask for help — from the school nurse, the Wee Class counseling room, or from me. Green also covers safety: no smoking — we call it “No-dam” — knowing the types of school violence, and no unlicensed e-scooters.'),
   }),
 
-  /* 16 ────────────────────────────── 파랑 */
+  /* 17 ────────────────────────────── 파랑 */
   color('blue', {
     items: [
       { mark: '★★★', icon: '👔', head: t('용의 복장', 'Dress code'),
@@ -432,7 +455,7 @@ export const SLIDES = [
       'Blue is beauty and harmony — daily habits and the space we share. Almost everything here has three stars, because these are the rules we must keep: dress code, arriving on time, attendance and recycling. My favorite line in the whole plan is here: “Recycle as if your own name were written on the trash.” For cleaning, our motto in 2024 was “Our class goes home together,” and during cleaning time the cleaning captain has the same authority as the homeroom teacher.'),
   }),
 
-  /* 17 ────────────────────────────── 남색 */
+  /* 18 ────────────────────────────── 남색 */
   color('indigo', {
     items: [
       { mark: '★', icon: '✏️', head: t('수업 준비', 'Ready for class'),
@@ -453,7 +476,7 @@ export const SLIDES = [
       'Indigo is learning and inquiry. For my first-year students, I wrote: “Whatever your middle-school grades were, start anew.” The basics are simple — be seated when the bell rings, and always bring a pen. We also have a self-directed study hall after school, and a class bookshop: in 2024 it was “Bookshop 107” for Class 1-7, and now it is “Bookshop 202.” Students also give a three-minute speech, and work in groups on a collective-intelligence project.'),
   }),
 
-  /* 18 ────────────────────────────── 보라 */
+  /* 19 ────────────────────────────── 보라 */
   color('violet', {
     items: [
       { mark: '★★★', icon: '📱', head: t('휴대폰', 'Phones'),
@@ -478,7 +501,7 @@ export const SLIDES = [
       'Violet is communication, self-government and IT — and as an informatics teacher, I care about this one in particular. Phones go into the phone bag in the morning, and laptops and tablets are off by default. Students run their own class government, with pledges and posters. And here is a small rule: in our class group chat, you don’t reply to a notice — you leave a heart. If notices aren’t read, the closing meeting gets longer, and everyone goes home later. And if anyone sees hateful posts, they tell an adult right away. We protect each other.'),
   }),
 
-  /* 19 ────────────────────────────── 실제 배부 자료 */
+  /* 20 ────────────────────────────── 실제 배부 자료 */
   {
     id: 'handout', layout: 'handout', section: SEC.practice,
     title: t('3월 첫 주에 나눠 준 실제 자료', 'The real handout from the first week of March'),
@@ -496,7 +519,7 @@ export const SLIDES = [
       'This is the real handout — page one of four from my 2024 plan. You can see the wordplay title at the top, the three principles, and then the table: color, meaning and practices. Notice the hearts and stars. This was our orientation material in March, so students met the rainbow in their very first week of school.'),
   },
 
-  /* 20 ────────────────────────────── 대표 실천 */
+  /* 21 ────────────────────────────── 대표 실천 */
   {
     id: 'practices', layout: 'practices', section: SEC.practice,
     title: t('무지개 속 대표 실천', 'Signature practices inside the rainbow'),
@@ -516,7 +539,7 @@ export const SLIDES = [
       'Here are some signature practices, each with its color: lunch dates, one role for everyone, three-minute speeches, collective-intelligence projects, our class bookshop, the heart rule in the group chat, the phone bag, and the cleaning captain. None of these is unusual on its own. What the rainbow does is give each one a place — and a reason.'),
   },
 
-  /* 21 ────────────────────────────── 학생들이 고른 한 단어 */
+  /* 22 ────────────────────────────── 학생들이 고른 한 단어 */
   // 근거: 2024 1학년 7반 학급 문집 4쪽 「우리반을 한 단어로 표현하자면?」(학생 답 33칸, 학생 글 그대로).
   //  ⚠ 문집의 「사랑」 칸은 학생 실명이 들어 있어 싣지 않는다. 사진을 넣을 때도 그 칸은 가린다.
   //  거친 말(또라이)과 뜻이 헷갈리는 답(공허함 등)은 칩에서 뺐다 — 노트의 「서른 개 남짓」 에는 들어 있다.
@@ -566,7 +589,7 @@ export const SLIDES = [
       'At the end of the year, my students formed an editorial committee and made a class anthology of more than 180 pages. Its first section asked: “Describe our class in one word.” Out of about thirty answers, only two students wrote “rainbow.” One wrote that friends, each with a color of their own, laughing together, made our class as beautiful as a rainbow. But many answers that never used the word say the same thing. Bibimbap — the Korean mixed-rice dish: different personalities, mixed well. Orchestra: everyone plays their part. Coexistence: all different, yet living together. Water: however often we split apart, we flow back together. Of course, there were honest ones, too — “total chaos,” “a mystery,” and my favorite, a scrambled word that means “not quite a rainbow.” I loved those as well. They tell me the rainbow was not a slogan my students memorized; it became an idea they could say again in their own words. And on the last day of school, they brought me a cake — with rainbows drawn on it.'),
   },
 
-  /* 22 ────────────────────────────── 돌아보며 */
+  /* 23 ────────────────────────────── 돌아보며 */
   {
     id: 'reflection', layout: 'reflection', section: SEC.wrap,
     title: t('무지개 틀이 하는 일', 'What the rainbow frame does'),
@@ -585,7 +608,7 @@ export const SLIDES = [
       'Looking back, here is what I think the rainbow frame does. It gives us a shared language — every rule comes with a color and a value. It puts values first: each color starts with a meaning, and activities stand right next to rules. It keeps seven areas of school life in balance. And it is easy to renew from one year to the next.'),
   },
 
-  /* 23 ────────────────────────────── 여러분의 교실로 */
+  /* 24 ────────────────────────────── 여러분의 교실로 */
   {
     id: 'adapt', layout: 'adapt', section: SEC.wrap,
     title: t('여러분의 교실로 옮기려면', 'Bringing it to your classroom'),
@@ -614,7 +637,7 @@ export const SLIDES = [
       'If you would like to try this in your own classroom, there are three steps. First, choose your values — it doesn’t have to be seven. Second, sort your rules under those values, so every rule has a reason, and put shared activities next to the rules. Third, give it a name your students will remember. Shall we try a quick quiz? Arriving by 8:50 — which color? … Blue: daily habits. And a lunch date? Orange: encounters and dialogue.'),
   },
 
-  /* 24 ────────────────────────────── 감사합니다 */
+  /* 25 ────────────────────────────── 감사합니다 */
   {
     id: 'thanks', layout: 'thanks',
     big: '謝謝大家',

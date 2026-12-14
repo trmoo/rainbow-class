@@ -125,6 +125,25 @@ const LAYOUTS = {
     ];
   },
 
+  /* 제가 근무하는 학교 — 아주 짧은 소개 */
+  school(sl, ctx) {
+    const { lang } = ctx;
+    const other = lang === 'en' ? 'ko' : 'en';
+    return [
+      head(sl, ctx),
+      h('div', { class: 'sc' },
+        h('div', { class: 'sc-id pop' },
+          h('div', { class: 'sc-name' }, L(sl.name, lang)),
+          h('div', { class: 'sc-name2' }, L(sl.name, other)),
+          h('div', { class: 'sc-where' }, h('span', { class: 'emo', 'aria-hidden': 'true' }, '📍 '), L(sl.where, lang)),
+          h('div', { class: 'sc-me' }, h('span', { class: 'emo', 'aria-hidden': 'true' }, '🧑‍🏫 '), L(sl.me, lang))),
+        h('ul', { class: 'sc-facts' }, sl.facts.map((f, i) => h('li', { class: 'sc-fact pop', style: { animationDelay: `${150 + i * 90}ms` } },
+          h('span', { class: 'emo', 'aria-hidden': 'true' }, f.icon),
+          h('div', null, h('b', null, L(f.head, lang)), h('span', { class: 'sc-sub' }, L(f.sub, lang))))))),
+      h('p', { class: 'sc-note' }, rich(L(sl.note, lang))),
+    ];
+  },
+
   /* 여는 질문 — 거대한 변화 앞에서, 더욱 중요해지는 가치 */
   question(sl, ctx) {
     const { lang } = ctx;
