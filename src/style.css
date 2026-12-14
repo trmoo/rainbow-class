@@ -476,6 +476,7 @@ button:focus-visible { outline: 3px solid #ffd54f; outline-offset: 2px; }
 .notes-panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; z-index: 28; background: rgba(15,17,24,.95); color: #f2f3f6; padding: 18px 28px 22px; font-size: 21px; line-height: 1.55; box-shadow: 0 -10px 30px rgba(0,0,0,.4); }
 .np-other-h { margin-top: 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8d93a3; }
 .np-other { font-size: 16px; color: #aab0bf; }
+.np-main, .np-other, .pv-notes-main, .pv-notes-other { white-space: pre-line; }  /* 노트의 줄바꿈 = 대본의 문단 */
 
 .overview-panel { position: fixed; inset: 0; z-index: 40; background: rgba(12,14,20,.94); overflow: auto; padding: 34px; }
 .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(244px, 1fr)); gap: 18px; max-width: 1400px; margin: 0 auto; }

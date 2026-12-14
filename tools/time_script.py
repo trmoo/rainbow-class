@@ -1,10 +1,11 @@
 # © 2026 티쳐무 · 모든 권리 보유
 # 발표 대본을 장마다 재어 시간표(<!-- 시간표 -->)와 ⏱ 줄을 다시 넣는다. 대본을 고친 뒤 다시 돌리면 된다.
-#   PYTHONUTF8=1 python tools/time_script.py 대본/발표대본_한국어.md
+#   PYTHONUTF8=1 python tools/time_script.py 대본/발표대본_한국어.md        (분당 270음절)
+#   PYTHONUTF8=1 python tools/time_script.py 대본/발표대본_천천히.md 230    (말 빠르기를 정할 수 있다)
 # 【 】 안은 세지 않고, ✂ 로 시작하는 문단(또는 문단 가운데 ✂ 뒤)은 「뺀 시간」 에서 뺀다.
 import re, sys
 p = sys.argv[1]
-RATE = 270
+RATE = int(sys.argv[2]) if len(sys.argv) > 2 else 270  # 분당 음절
 s = open(p, encoding='utf-8').read()
 # 지난번에 넣은 시간 줄·표를 걷어 낸다(다시 돌려도 되게)
 s = re.sub(r'\n⏱ [^\n]*\n', '\n', s)
