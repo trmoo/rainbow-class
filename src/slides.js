@@ -14,7 +14,7 @@ export const t = (ko, en) => ({ ko, en });
 export const META = {
   // 영어 제목은 2026-11-30 학회(필립 씨)에 보낸 제목과 글자까지 같게 둔다 — 영국식 철자 Colour.
   title: t('일곱 빛깔 무지개 학급', 'The Seven-Colour Rainbow Class'),
-  subtitle: t('한국 고등학교에서 생명의 가치를 가르치다',
+  subtitle: t('한국 고등학교에서 삶의 가치를 가르치다',
     'Teaching the Value of Life in a Korean High School'),
   presenter: t('이은무', 'Enmoo Lee'),
   role: t('와우고등학교 정보 교사 · 담임', 'Informatics Teacher & Homeroom Teacher, Wawoo High School, Korea'),

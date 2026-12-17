@@ -1,7 +1,7 @@
 <!-- 일곱 빛깔 무지개 학급 (rainbow-class) · © 2026 티쳐무 · 모든 권리 보유 -->
 # 🌈 일곱 빛깔 무지개 학급 · The Seven-Colour Rainbow Class
 
-*Teaching the Value of Life in a Korean High School* — 한국 고등학교에서 생명의 가치를 가르치다
+*Teaching the Value of Life in a Korean High School* — 한국 고등학교에서 삶의 가치를 가르치다
 
 한국 고등학교 담임의 「무지개 학급 경영」 사례를 해외 학회에서 발표하기 위한 **웹 슬라이드**입니다.
 한 화면 안에서 **한국어 ⇄ English** 를 바로 바꿀 수 있습니다. 모두 24장, 장마다 한·영 발표자 노트가 붙어 있습니다.
