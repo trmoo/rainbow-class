@@ -7,6 +7,7 @@
 # 같은 폴더에 같은 이름의 .docx 를 만든다(대본/ 은 깃에 올리지 않는다).
 # 대본의 표시를 이렇게 옮긴다 —
 #   ## N장 · 제목  → 제목 2(워드 탐색 창에 장 목록이 뜬다) + 오른쪽 끝에 시간(⏱ 줄)
+#   (영어 대본은 ## Slide N · 제목 · [안내] · (pause) — 글꼴 Segoe UI, 언어 en-US)
 #   【 】          → 작은 회색 글씨(읽지 않는 안내)
 #   (쉼)           → 굵은 주황 글씨
 #   ✂ 로 시작하는 문단 → 왼쪽에 점선 · 회색 글씨(빼도 되는 문단)
@@ -24,13 +25,17 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-FONT = '맑은 고딕'
+FONT = '맑은 고딕'      # 한글 · 한자
+LATIN = FONT          # 로마자 — 영어 대본은 build() 가 Segoe UI 로 바꾼다
+LANG = 'ko-KR'        # 글자 언어 — 영어 대본은 en-US
 INK = RGBColor(0x1F, 0x23, 0x2E)
 GRAY = RGBColor(0x7A, 0x80, 0x8C)
 PAUSE = RGBColor(0xC2, 0x5A, 0x00)
 NAVY = RGBColor(0x22, 0x2F, 0x86)
 # 색깔 장 제목 앞의 네모 — src/style.css 의 --red … --violet 과 같은 값
-RAINBOW = {'빨강': 'E53935', '주황': 'EF6C00', '노랑': 'F7C600', '초록': '2E9D48',
+RAINBOW = {'Red': 'E53935', 'Orange': 'EF6C00', 'Yellow': 'F7C600', 'Green': '2E9D48',
+           'Blue': '1E78DC', 'Indigo': '3446B0', 'Violet': '8A2BC2',
+           '빨강': 'E53935', '주황': 'EF6C00', '노랑': 'F7C600', '초록': '2E9D48',
            '파랑': '1E78DC', '남색': '3446B0', '보라': '8A2BC2'}
 PAGE_W, MARGIN_LR = 21.0, 2.2
 TEXT_W = PAGE_W - 2 * MARGIN_LR
@@ -39,7 +44,7 @@ TEXT_W = PAGE_W - 2 * MARGIN_LR
 def set_font(target, size=None, bold=None, color=None):
     """글꼴을 정한다. 한글은 rFonts 의 eastAsia 를 따로 지정해야 먹는다(테마 글꼴도 지운다)."""
     font = target.font
-    font.name = FONT
+    font.name = LATIN
     if size is not None:
         font.size = Pt(size)
     if bold is not None:
@@ -51,8 +56,9 @@ def set_font(target, size=None, bold=None, color=None):
     if rfonts is None:
         rfonts = OxmlElement('w:rFonts')
         rpr.insert(0, rfonts)
-    for k in ('ascii', 'hAnsi', 'eastAsia', 'cs'):
-        rfonts.set(qn(f'w:{k}'), FONT)
+    for k in ('ascii', 'hAnsi', 'cs'):
+        rfonts.set(qn(f'w:{k}'), LATIN)
+    rfonts.set(qn('w:eastAsia'), FONT)
     for k in ('asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme'):
         rfonts.attrib.pop(qn(f'w:{k}'), None)
     # 언어를 한국어로 — 영어로 두면 한글을 낱자에서 끊는다(어절 단위로 끊기게)
@@ -60,7 +66,7 @@ def set_font(target, size=None, bold=None, color=None):
     if lang is None:
         lang = OxmlElement('w:lang')
         rpr.append(lang)
-    lang.set(qn('w:val'), 'ko-KR')
+    lang.set(qn('w:val'), LANG)
     lang.set(qn('w:eastAsia'), 'ko-KR')
 
 
@@ -124,7 +130,7 @@ def styles(doc):
     lb.paragraph_format.space_after = Pt(3)
 
 
-INLINE = re.compile(r'(\*\*.+?\*\*|【[^】]*】|\(쉼\)|`[^`]*`)')
+INLINE = re.compile(r'(\*\*.+?\*\*|【[^】]*】|\[[^\]]*\]|\(쉼\)|\(pause\)|`[^`]*`)')
 
 
 def add_inline(p, text, size, color=INK, bold=False):
@@ -136,11 +142,11 @@ def add_inline(p, text, size, color=INK, bold=False):
             add_inline(p, part[2:-2], size, color, True)
             continue
         r = p.add_run()
-        if part.startswith('【'):
+        if part.startswith('【') or part.startswith('['):
             r.text = part
             set_font(r, size - 2.5, False, GRAY)
-        elif part == '(쉼)':
-            r.text = '(쉼)'
+        elif part in ('(쉼)', '(pause)'):
+            r.text = part
             set_font(r, size - 1, True, PAUSE)
         else:
             r.text = part.strip('`') if part.startswith('`') else part
@@ -189,9 +195,14 @@ def page_break(doc):
 
 
 def build(md_path: Path):
+    global LATIN, LANG
     lines = md_path.read_text(encoding='utf-8').splitlines()
     title = next(l[2:].strip() for l in lines if l.startswith('# '))
+    en = any(re.match(r'## Slide \d+ · ', l) for l in lines)
+    LATIN, LANG = ('Segoe UI', 'en-US') if en else (FONT, 'ko-KR')
     short = '천천히 말하는 판' if '천천히' in md_path.stem else '긴 판'
+    footer = ('The Seven-Colour Rainbow Class · Enmoo Lee · English script (draft)' if en
+              else f'일곱 빛깔 무지개 학급 · 발표 대본({short})')
 
     doc = Document()
     sec = doc.sections[0]
@@ -208,7 +219,7 @@ def build(md_path: Path):
     # 아래쪽: 문서 이름 · 쪽 번호 · 저작권
     fp = sec.footer.paragraphs[0]
     fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = fp.add_run(f'일곱 빛깔 무지개 학급 · 발표 대본({short})   ·   ')
+    r = fp.add_run(f'{footer}   ·   ')
     set_font(r, 8.5, color=GRAY)
     add_field(fp, 'PAGE')
     r = fp.add_run(' / ')
@@ -253,19 +264,19 @@ def build(md_path: Path):
 
         if s.startswith('## '):
             text = s[3:].strip()
-            m = re.match(r'(\d+)장 · (.*)', text)
+            m = re.match(r'(?:\d+장|Slide \d+) · (.*)', text)
             is_slide = bool(m)
             if is_slide and not seen_slide:
                 page_break(doc)       # 대본 본문은 새 쪽에서
                 seen_slide = True
             if not is_slide and in_slide:
                 page_break(doc)       # 뒤쪽 부록도 새 쪽에서
-            if text.startswith('시간 배분'):
+            if text.startswith('시간 배분') or text.startswith('Timing'):
                 page_break(doc)       # 시간표는 한 쪽에 통째로
             in_slide = is_slide
             p = doc.add_paragraph(style='Heading 2')
             if is_slide:
-                color = next((v for k, v in RAINBOW.items() if f' {k} —' in f' {m.group(2)}'), None)
+                color = next((v for k, v in RAINBOW.items() if f' {k} —' in f' {m.group(1)}'), None)
                 if color:
                     r = p.add_run('■ ')
                     set_font(r, 14, True, RGBColor.from_string(color))
@@ -275,7 +286,7 @@ def build(md_path: Path):
                 while j < len(lines) and not lines[j].strip():
                     j += 1
                 if j < len(lines) and lines[j].strip().startswith('⏱'):
-                    tm = lines[j].strip().lstrip('⏱').strip().replace('약 ', '')
+                    tm = lines[j].strip().lstrip('⏱').strip().replace('약 ', '').replace('about ', '')
                     r = p.add_run('\t' + tm)
                     set_font(r, 9.5, False, GRAY)
                     i = j
@@ -323,7 +334,7 @@ def build(md_path: Path):
             # 빼도 되는 문단 — 왼쪽 점선과 흐린 글씨
             para_border(p, 'left', 'B9BEC9', sz=12, val='dashed', space=10)
             pf.left_indent = Cm(0.4)
-            r = p.add_run('✂ 빼도 됨  ')
+            r = p.add_run('✂ optional  ' if en else '✂ 빼도 됨  ')
             set_font(r, 9, True, GRAY)
             add_inline(p, text.lstrip('✂').strip(), size, GRAY)
         else:
@@ -341,6 +352,6 @@ def build(md_path: Path):
 
 if __name__ == '__main__':
     root = Path(__file__).resolve().parent.parent
-    targets = [Path(a) for a in sys.argv[1:]] or sorted((root / '대본').glob('발표대본_*.md'))
+    targets = [Path(a) for a in sys.argv[1:]] or sorted((root / '대본').glob('*.md'))
     for t in targets:
         build(t if t.is_absolute() else Path.cwd() / t)
