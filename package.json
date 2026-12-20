@@ -1,7 +1,7 @@
 {
   "name": "rainbow-class",
   "version": "1.0.0",
-  "description": "일곱 빛깔 무지개 학급 — 학급 경영 사례 발표용 웹 슬라이드 (한국어 ⇄ English)",
+  "description": "일곱 빛깔 무지개 학급 — 학급 경영 사례 발표용 웹 슬라이드 (English · 한국어 · 한·中·日)",
   "license": "UNLICENSED",
   "private": true,
   "type": "module",

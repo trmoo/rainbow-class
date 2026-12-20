@@ -5,10 +5,11 @@
  *   ① 발표 화면  index.html#en/3        — 프로젝터에 띄우는 쪽
  *   ② 발표자 창  index.html?presenter   — [P] 로 열리는 창. 현재·다음 장, 노트, 시간
  *  두 창은 postMessage 로 「지금 몇 번째 장, 어느 언어」를 주고받는다(파일 더블클릭에서도 된다).
+ *  언어는 셋 — en(English) · ko(한국어) · cjk(한·中·日 병기: 한국어 아래 중국어·일본어). [L] 은 이 차례로 돈다.
  */
 import './style.css';
 import { META, COLORS, SLIDES } from './slides.js';
-import { buildSlide } from './layouts.js';
+import { buildSlide, resetFit } from './layouts.js';
 import { h, L } from './dom.js';
 
 const TOTAL = SLIDES.length;
@@ -24,7 +25,7 @@ const UI = {
     help: '단축키', prev: '이전', next: '다음', close: '닫기',
     keys: [
       ['→  Space  PageDown', '다음 장'], ['←  PageUp', '이전 장'], ['Home / End', '처음 / 끝'],
-      ['L', '한국어 ⇄ English'], ['M', '목차'], ['N', '노트 보기'], ['P', '발표자 창 열기'],
+      ['L', '언어 바꾸기 (English → 한국어 → 한·中·日)'], ['M', '목차'], ['N', '노트 보기'], ['P', '발표자 창 열기'],
       ['F', '전체 화면'], ['B  .', '화면 가리기'], ['Esc', '닫기'],
     ],
     notesOther: '영어 노트',
@@ -37,7 +38,7 @@ const UI = {
     help: 'Shortcuts', prev: 'Previous', next: 'Next', close: 'Close',
     keys: [
       ['→  Space  PageDown', 'Next slide'], ['←  PageUp', 'Previous slide'], ['Home / End', 'First / last'],
-      ['L', 'English ⇄ 한국어'], ['M', 'Overview'], ['N', 'Speaker notes'], ['P', 'Open presenter view'],
+      ['L', 'Language (English → 한국어 → 한·中·日)'], ['M', 'Overview'], ['N', 'Speaker notes'], ['P', 'Open presenter view'],
       ['F', 'Full screen'], ['B  .', 'Black screen'], ['Esc', 'Close'],
     ],
     notesOther: '한국어 노트',
@@ -46,7 +47,12 @@ const UI = {
     popup: 'The presenter window was blocked. Please allow pop-ups for this page.',
   },
 };
-const ui = () => UI[state.lang];
+// 한·中·日 모드는 발표자가 한국어로 말하므로 단추·노트는 한국어로
+const ui = () => UI[state.lang === 'en' ? 'en' : 'ko'];
+const LANGS = ['en', 'ko', 'cjk'];
+/** 노트·탭 제목에 쓰는 언어 (한·中·日 → 한국어) */
+const textLang = () => (state.lang === 'cjk' ? 'ko' : state.lang);
+const otherLang = () => (textLang() === 'en' ? 'ko' : 'en');
 
 /* ───────────────────────── 상태 ───────────────────────── */
 const state = { i: 0, lang: 'en' };
@@ -55,10 +61,10 @@ const clamp = (i) => Math.max(0, Math.min(TOTAL - 1, i | 0));
 function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch { /* 저장소를 못 써도 발표는 된다 */ } return null; }
 
 function readHash() {
-  const m = location.hash.match(/^#(ko|en)\/(\d+)$/);
+  const m = location.hash.match(/^#(ko|en|cjk)\/(\d+)$/);
   if (m) { state.lang = m[1]; state.i = clamp(Number(m[2]) - 1); return; }
   const saved = store('rainbow-class:lang');
-  if (saved === 'ko' || saved === 'en') state.lang = saved;
+  if (LANGS.includes(saved)) state.lang = saved;
 }
 function writeHash() {
   const want = `#${state.lang}/${state.i + 1}`;
@@ -95,7 +101,7 @@ function go(i, { lang = state.lang, sync = true } = {}) {
 }
 const next = () => go(state.i + 1);
 const prev = () => go(state.i - 1);
-const toggleLang = () => go(state.i, { lang: state.lang === 'en' ? 'ko' : 'en' });
+const toggleLang = () => go(state.i, { lang: LANGS[(LANGS.indexOf(state.lang) + 1) % LANGS.length] });
 
 /** 1280×720 장을 상자 크기에 맞춰 줄이고 늘인다 */
 function fitInto(box, el, center = true) {
@@ -114,6 +120,7 @@ function mainView() {
   const langBtn = (code, label) => h('button', { type: 'button', class: 'seg', 'data-lang': code, onclick: () => go(state.i, { lang: code }) }, label);
   const segKo = langBtn('ko', '한국어');
   const segEn = langBtn('en', 'English');
+  const segCjk = langBtn('cjk', '한·中·日');
   const btn = (icon, key, fn, title) => h('button', { type: 'button', class: 'hud-b', onclick: fn, 'data-k': key }, h('span', { class: 'ic' }, icon), h('span', { class: 'lb' }));
   const bOverview = btn('▦', 'overview', () => toggleOverview());
   const bNotes = btn('✎', 'notes', () => toggleNotes());
@@ -122,7 +129,7 @@ function mainView() {
   const bPrint = btn('⎙', 'print', () => window.print());
   const bHelp = btn('?', 'help', () => toggleHelp());
   const hud = h('div', { class: 'hud' },
-    h('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, segKo, segEn),
+    h('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, segKo, segEn, segCjk),
     h('div', { class: 'hud-btns' }, bOverview, bNotes, bPresenter, bFull, bPrint, bHelp));
   const navPrev = h('button', { type: 'button', class: 'nav nav-prev', onclick: prev }, '‹');
   const navNext = h('button', { type: 'button', class: 'nav nav-next', onclick: next }, '›');
@@ -154,10 +161,11 @@ function mainView() {
     const el = buildSlide(sl, { lang: state.lang, index: state.i, total: TOTAL, go: (i) => go(i), still: false });
     if (instant) el.classList.remove('anim');
     stage.replaceChildren(el);
-    document.documentElement.lang = state.lang;
-    document.title = `${L(META.title, state.lang)} — ${state.i + 1}/${TOTAL}`;
+    document.documentElement.lang = textLang();
+    document.title = `${L(META.title, textLang())} — ${state.i + 1}/${TOTAL}`;
     segKo.classList.toggle('on', state.lang === 'ko');
     segEn.classList.toggle('on', state.lang === 'en');
+    segCjk.classList.toggle('on', state.lang === 'cjk');
     for (const b of [bOverview, bNotes, bPresenter, bFull, bPrint, bHelp]) {
       const k = b.dataset.k;
       b.querySelector('.lb').textContent = ui()[k];
@@ -166,11 +174,10 @@ function mainView() {
     navPrev.title = ui().prev; navNext.title = ui().next;
     navPrev.disabled = state.i === 0; navNext.disabled = state.i === TOTAL - 1;
     counter.textContent = `${state.i + 1} / ${TOTAL}`;
-    // 노트
-    const other = state.lang === 'en' ? 'ko' : 'en';
-    notesMain.textContent = L(sl.notes, state.lang) || '—';
+    // 노트 (한·中·日 모드는 한국어 노트 + 영어 노트)
+    notesMain.textContent = L(sl.notes, textLang()) || '—';
     notesOtherHead.textContent = ui().notesOther;
-    notesOther.textContent = L(sl.notes, other) || '—';
+    notesOther.textContent = L(sl.notes, otherLang()) || '—';
     if (!overviewPanel.hidden) buildOverview();
     if (!helpPanel.hidden) buildHelp();
   };
@@ -320,12 +327,13 @@ function presenterView() {
   const setFs = (d) => { fs = Math.max(16, Math.min(48, fs + d)); notesBox.style.setProperty('--fs', `${fs}px`); store('rainbow-class:pv-fs', String(fs)); };
   const segKo = h('button', { type: 'button', class: 'seg', onclick: () => go(state.i, { lang: 'ko' }) }, '한국어');
   const segEn = h('button', { type: 'button', class: 'seg', onclick: () => go(state.i, { lang: 'en' }) }, 'English');
+  const segCjk = h('button', { type: 'button', class: 'seg', onclick: () => go(state.i, { lang: 'cjk' }) }, '한·中·日');
 
   const bar = h('header', { class: 'pv-bar' },
     titleEl, counter,
     h('span', { class: 'pv-time' }, '⏱ ', elapsed, startStop, reset),
     h('span', null, '🕒 ', clock),
-    h('span', { class: 'lang-switch' }, segKo, segEn),
+    h('span', { class: 'lang-switch' }, segKo, segEn, segCjk),
     h('span', { class: 'pv-fs' }, h('button', { type: 'button', class: 'pv-b', onclick: () => setFs(-2) }, 'A−'), h('button', { type: 'button', class: 'pv-b', onclick: () => setFs(2) }, 'A+')),
     h('button', { type: 'button', class: 'pv-b', onclick: prev }, '‹'),
     h('button', { type: 'button', class: 'pv-b', onclick: next }, '›'));
@@ -351,15 +359,15 @@ function presenterView() {
       ? buildSlide(nx, { lang: state.lang, index: state.i + 1, total: TOTAL, still: true })
       : h('div', { class: 'pv-end' }, u.pvEnd));
     nextLabel.textContent = u.pvNext;
-    const other = state.lang === 'en' ? 'ko' : 'en';
-    notesMain.textContent = L(sl.notes, state.lang) || '—';
-    notesOther.textContent = L(sl.notes, other) || '';
+    notesMain.textContent = L(sl.notes, textLang()) || '—';
+    notesOther.textContent = L(sl.notes, otherLang()) || '';
     counter.textContent = `${state.i + 1} / ${TOTAL}`;
     titleEl.textContent = u.pvTitle;
     document.title = `${u.pvTitle} — ${state.i + 1}/${TOTAL}`;
-    document.documentElement.lang = state.lang;
+    document.documentElement.lang = textLang();
     segKo.classList.toggle('on', state.lang === 'ko');
     segEn.classList.toggle('on', state.lang === 'en');
+    segCjk.classList.toggle('on', state.lang === 'cjk');
     labels();
     fit();
     notesBox.scrollTop = 0;
@@ -388,6 +396,12 @@ readHash();
 writeHash();
 if (IS_PRESENTER) presenterView();
 else mainView();
+
+// 한·中·日 모드는 장마다 「넘치면 얼마나 줄일지」를 잰다. 글꼴이 늦게 들어오면 잰 값이 틀리므로 다시 잰다.
+document.fonts?.addEventListener?.('loadingdone', () => {
+  resetFit();
+  if (state.lang === 'cjk') render({ instant: true });
+});
 
 // 무지개 차례 확인용(개발자 도구에서 볼 수 있게)
 window.__rainbow = { state, COLORS, SLIDES };

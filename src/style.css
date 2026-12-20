@@ -443,6 +443,49 @@ button.ov-card:hover { filter: brightness(1.08); transform: translateY(-3px); }
 .qa { margin-top: 12px; font-size: 25px; font-weight: 700; color: var(--violet-d); background: var(--violet-t); border-radius: 999px; padding: 8px 24px; }
 .l-thanks .title-copy { left: 50%; transform: translateX(-50%); bottom: 16px; color: #fff; opacity: .9; }
 
+/* ═════════════════════════ 한·中·日 병기 (#cjk) ═════════════════════════ */
+/* 한국어 한 줄 아래에 중국어(대만 번체) · 일본어를 작게 붙인다. 둘은 자리가 되면 나란히, 모자라면 두 줄.
+   중국어는 대만 글꼴, 일본어는 일본 글꼴 — 같은 한자라도 나라마다 모양이 다르다(lang 속성 + 글꼴).
+   발표장 PC 의 기본 글꼴을 쓴다(윈도: 微軟正黑體 · メイリオ / 맥: 蘋方 · ヒラギノ). */
+:root { --font-ja: Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', YuGothic, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; }
+/* 줄일 배율을 재는 보이지 않는 상자(layouts.js 의 fitScale) */
+.fit-host { position: fixed; left: -20000px; top: 0; width: 1280px; height: 720px; visibility: hidden; pointer-events: none; overflow: hidden; }
+.tri { display: inline-block; vertical-align: top; max-width: 100%; }
+.t-ko { display: block; }
+.t-sub { display: block; margin-top: .08em; font-size: max(.62em, 13px); line-height: 1.28; letter-spacing: 0; text-transform: none; opacity: .86; }
+.t-sub > span { display: inline-block; max-width: 100%; vertical-align: top; word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+.t-zh { font-family: var(--font-zh); margin-inline-end: .8em; }
+.t-ja { font-family: var(--font-ja); }
+.t-sub mark.hl { padding: 0 1px; }
+
+/* 큰 글자는 덧줄을 더 작게 */
+.cjk .sl-title .t-sub { font-size: .5em; margin-top: .12em; }
+.cjk .title .t-sub { font-size: .42em; margin-top: .1em; }
+.cjk .c-name .t-sub { font-size: .4em; }
+.cjk :is(.qn-q, .result, .thanks-sub, .pr-scope, .x-pun-big, .sc-name) .t-sub { font-size: .5em; }
+.cjk .kicker .t-sub { font-size: 13px; letter-spacing: .02em; }
+
+/* 「 · 」 로 묶어 쓰던 줄 · 한 줄로 두던 칸 — 세 줄이 되므로 풀어 준다 */
+.cjk .gd-flow { white-space: normal; align-items: stretch; }
+.cjk .gd-step { align-items: center; border-radius: 16px; padding: 4px 12px 4px 4px; }
+.cjk .gd-arrow { align-self: center; }
+.cjk .tag, .cjk .badge { white-space: normal; text-align: center; border-radius: 16px; line-height: 1.25; }
+.cjk .mtag { line-height: 1.15; border-radius: 10px; text-align: left; }
+.cjk .wh-here { top: auto; bottom: calc(100% + 6px); line-height: 1.15; border-radius: 10px; text-align: center; }
+/* 8장 — 줄 쳐진 종이 무늬가 작은 덧줄에 취소선처럼 걸리므로 흰 종이로. 질문 셋은 오른쪽 표 아래로 */
+.cjk .frame { grid-template-columns: 1.3fr 56px 1fr; }
+.cjk .doc { white-space: pre-wrap; background: #fff; font-size: 15px; line-height: 1.32; padding: 12px 20px; }
+.cjk .doc .t-sub { margin-top: 0; }
+.cjk .doc-head { margin-bottom: 4px; }
+.cjk .mini-table { gap: 6px; padding: 12px 18px; }
+/* 문서 줄 · 표의 색 이름은 자리가 되면 한 줄에 「한국어  中文  日本語」 로 나란히 */
+.cjk :is(.doc-line, .mt-sw, .vc-chip) .tri { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .9em; }
+.cjk :is(.doc-line, .mt-sw, .vc-chip) .t-sub { margin-top: 0; }
+.cjk .vc-chip .tri { column-gap: .5em; }
+.cjk .vc-chip .t-zh { margin-inline-end: .5em; }
+.cjk .mt-sw { width: 118px; justify-content: center; }
+.cjk .mt-sw .tri { justify-content: center; column-gap: .4em; }
+
 /* ═════════════════════════ 발표 화면 둘레 (단추 · 노트 · 목차) ═════════════════════════ */
 .hud, .nav, .counter { opacity: 0; transition: opacity .35s; }
 body.hud-on .hud, body.hud-on .nav, body.hud-on .counter { opacity: 1; }

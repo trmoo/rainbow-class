@@ -43,9 +43,13 @@ export function s(tag, attrs, ...kids) {
   return el;
 }
 
-/** 한·영 한 쌍 { ko, en } 에서 지금 언어 글자를 꺼낸다. 쌍이 아니면 그대로 돌려준다. */
+/** 한·영 한 쌍인가 */
+export const isPair = (x) => !!x && typeof x === 'object' && !(x instanceof Node) && ('ko' in x || 'en' in x);
+
+/** 한·영 한 쌍 { ko, en } 에서 지금 언어 글자를 꺼낸다. 쌍이 아니면 그대로 돌려준다.
+ *  그 언어 글자가 없으면(한·中·日 모드 'cjk' 등) 한국어를 돌려준다. */
 export function L(x, lang) {
-  if (x && typeof x === 'object' && !(x instanceof Node) && ('ko' in x || 'en' in x)) return x[lang] ?? '';
+  if (isPair(x)) return x[lang] ?? x.ko ?? '';
   return x;
 }
 

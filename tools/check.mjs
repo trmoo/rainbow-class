@@ -7,12 +7,15 @@
  *   ④ 색깔 이름·♥★ 표시가 올바른가, 사진 칸의 파일이 들어왔는가(없으면 경고)
  *   ⑤ 개인정보 — 전화번호, 다른 선생님 성함이 들어가지 않았는가
  *   ⑥ 소스마다 저작권 머리 주석이 있는가, 발표 내용 파일이 DOM 을 쓰지 않는가
+ *   ⑦ 한·中·日 병기(src/cjk.js) — 화면에 나오는 한국어마다 중국어·일본어가 있는가,
+ *      꾸밈 짝이 맞는가, 중국어(대만 번체)에 간체·일본 신자체가, 일본어에 번체가 섞이지 않았는가
  *   남은 【확인】 칸(학회 이름 등)은 실패가 아니라 「경고」로 알려 준다.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { META, COLORS, MARKS, SLIDES } from '../src/slides.js';
+import { CJK } from '../src/cjk.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -117,6 +120,30 @@ if (/\b(document|window)\./.test(slidesSrc)) err('src/slides.js 가 document·wi
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 if (pkg.license !== 'UNLICENSED') err('package.json 의 license 는 UNLICENSED 여야 합니다');
 
+/* ⑦ 한·中·日 병기 — 열쇠는 slides.js 의 한국어 그대로. 발표자 노트는 옮기지 않는다 */
+// 대만 번체에 쓰지 않는 글자(간체 · 일본 신자체)와, 일본어에 쓰지 않는 글자(번체)
+const ZH_BAD = '们这学个为说时会发动对关经课级师长问题应该实践让进远还气与书两从认识语话请谢东车见页门间开岁乐广图圆样来国习业爱观欢华体点边过运选读写计设讨论难养惯礼节环导红蓝绿线结给网续练终担'
+  + '対関経気歳楽広図円様実発労働県駅読売変戦顔済帰歩毎内黒黄緑単処応拡争険検験両将状条弾当灯徳悩払仏辺弁宝満薬覧竜霊齢恋湾税説';
+const JA_BAD = '們這說學會實對關經氣歲樂廣圖圓樣來發勞縣驛讀賣變戰顏濟歸步每內黑黃綠單處應擴爭險檢驗兩將狀條彈當燈德惱拂佛邊辯寶滿藥覽靈齡戀灣稅體點寫國觀歡禮與從讓踐擔錄續';
+const usedKo = new Set();
+walk({ META, COLORS, MARKS, SLIDES }, '', (pair, where) => {
+  const w = where.replace(/^\./, '');
+  if (/\.notes$/.test(w) || !pair.ko?.trim()) return;
+  usedKo.add(pair.ko);
+  const tr = CJK[pair.ko];
+  if (!Array.isArray(tr) || tr.length !== 2) { err(`${w}: src/cjk.js 에 「${pair.ko.slice(0, 30)}」 의 중국어·일본어가 없습니다`); return; }
+  tr.forEach((v, i) => {
+    const lang = i ? '일본어' : '중국어';
+    if (typeof v !== 'string' || !v.trim()) { err(`${w}: ${lang}가 비어 있습니다`); return; }
+    if ((v.match(/\*\*/g) || []).length % 2) err(`${w} ${lang}: ** 짝이 맞지 않습니다`);
+    if ((v.match(/==/g) || []).length % 2) err(`${w} ${lang}: == 짝이 맞지 않습니다`);
+    if ((v.match(/\{\{/g) || []).length !== (v.match(/\}\}/g) || []).length) err(`${w} ${lang}: {{ }} 짝이 맞지 않습니다`);
+    const bad = [...new Set([...v].filter((ch) => (i ? JA_BAD : ZH_BAD).includes(ch)))];
+    if (bad.length) err(`${w} ${lang}: ${i ? '일본어에 번체' : '대만 번체에 간체·일본 글자'} ${bad.join(' ')} — 「${v.slice(0, 24)}」`);
+  });
+});
+for (const k of Object.keys(CJK)) if (!usedKo.has(k)) warn(`src/cjk.js 의 「${k.slice(0, 30)}」 를 쓰는 곳이 없습니다 — 한국어를 고쳤다면 열쇠도 고치고 옛 줄은 지우세요`);
+
 /* 결과 */
 for (const w of warns) console.log('  ⚠ ' + w);
 if (errors.length) {
@@ -124,4 +151,4 @@ if (errors.length) {
   console.error(`\n내용 점검 실패 — ${errors.length}건`);
   process.exit(1);
 }
-console.log(`✓ 내용 점검 통과 — ${SLIDES.length}장 · 한·영 쌍 모두 채움 · 노트 ${SLIDES.length * 2}개${warns.size ? ` (확인할 칸 ${warns.size}곳)` : ''}`);
+console.log(`✓ 내용 점검 통과 — ${SLIDES.length}장 · 한·영 쌍 모두 채움 · 노트 ${SLIDES.length * 2}개 · 한·中·日 ${usedKo.size}줄${warns.size ? ` (확인할 칸 ${warns.size}곳)` : ''}`);
